@@ -1,0 +1,752 @@
+/* =========================================================
+   PulseFlow – responsive styles (media queries only)
+
+   Link this file AFTER style.css:
+   <link rel="stylesheet" href="/Css/style.css" />
+   <link rel="stylesheet" href="/Css/media.css" />
+
+   Desktop-first. Blocks run from large to small and are
+   cumulative: a small screen also gets every larger block,
+   so each block only overrides what actually changes.
+
+   Breakpoints: 1200px · 992px · 768px · 480px
+   ========================================================= */
+
+/* Stops the callout image from causing sideways scrolling */
+.callSection {
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------
+   ≤ 1200px  (small laptops)
+   --------------------------------------------------------- */
+@media (max-width: 1200px) {
+  :root {
+    --PADDING: 2.5rem;
+    --SECTION-PADD: 3rem;
+    --SECTION-HEAD: 48px;
+  }
+
+  nav .nav-links {
+    gap: 1.6rem;
+  }
+
+  /* Header */
+  header h1 {
+    font-size: 5.6rem;
+  }
+  header h1:nth-child(2) {
+    font-size: 5.4rem;
+  }
+  .headers {
+    line-height: 1.05;
+  }
+  .file {
+    left: 40px;
+  }
+  .boxTime {
+    right: 40px;
+  }
+  .boxPlace {
+    right: 120px;
+  }
+
+  /* Section 2 – cards carousel */
+  .secondSection {
+    padding: 6rem var(--SECTION-PADD) 4rem;
+  }
+  .secondSection .header {
+    line-height: 1.1;
+  }
+  .secondSection .header h1 {
+    font-size: 56px;
+  }
+  .section-para p {
+    width: 100%;
+    max-width: 500px;
+  }
+  .section-para {
+    margin-bottom: 10rem;
+  }
+  .cards {
+    width: 320px;
+    height: 440px;
+  }
+  /* card height + 24px, because .container is absolutely positioned */
+  .section-change {
+    padding-top: 29rem;
+  }
+
+  /* Section 3 – stats become a grid, featured cards become a swipe row */
+  .thirdSection {
+    padding: 4rem var(--SECTION-PADD);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .stats-card,
+  .stats-image {
+    width: 100%;
+    height: 170px;
+    transform: none;
+  }
+  .stats-image {
+    grid-column: span 2;
+  }
+  .stats-card h3 {
+    font-size: 44px;
+  }
+  .small small {
+    margin-top: 5rem;
+  }
+  /* highlight behind "workout" now scales with the heading size */
+  .thirdSection h2 span::before {
+    width: 3.43em;
+    height: 1.11em;
+  }
+  .thirdContainer {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--BORDER) transparent;
+  }
+  .timeCards {
+    scroll-snap-align: start;
+  }
+
+  /* Section 4 – steps + reviews */
+  .fourthSection h2 span::before {
+    height: 1.11em;
+  }
+  .main-steps {
+    gap: 5rem;
+    margin-top: 5rem;
+  }
+  .lineThrough {
+    width: 70%;
+  }
+  .reviews {
+    width: 100%;
+    height: auto;
+    min-height: 560px;
+    transform: none;
+    margin-top: 4rem;
+  }
+  .eachReview h1 {
+    font-size: 30px;
+  }
+
+  /* FAQ */
+  .FAQ {
+    gap: 6rem;
+  }
+
+  /* Call to action */
+  .callSection {
+    padding: 11rem var(--SECTION-PADD) 6rem;
+  }
+  .callSection .action {
+    width: 100%;
+    height: 400px;
+    transform: none;
+    padding: 2.5rem 3rem;
+  }
+  .action h2 {
+    width: 55%;
+  }
+  .action p {
+    font-size: 18px;
+    margin-bottom: 2.5rem;
+  }
+  .action img {
+    width: 460px;
+    height: auto;
+    right: -20px;
+    top: -170px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 5rem var(--PADDING) 9rem;
+  }
+  footer h1 {
+    font-size: 18vw;
+    bottom: -0.27em;
+  }
+  .topFoot {
+    margin: 0 1rem;
+  }
+  .footLinks {
+    margin-left: 24rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 992px  (tablets, landscape)
+   --------------------------------------------------------- */
+@media (max-width: 992px) {
+  :root {
+    --PADDING: 2rem;
+    --SECTION-PADD: 2.5rem;
+    --SECTION-HEAD: 42px;
+  }
+
+  nav .nav-links {
+    gap: 1.2rem;
+  }
+
+  /* Header */
+  header h1 {
+    font-size: 4.6rem;
+  }
+  header h1:nth-child(2) {
+    font-size: 4.4rem;
+  }
+  .boxPlace {
+    display: none;
+  }
+  .file {
+    left: 20px;
+    top: 190px;
+  }
+  .boxTime {
+    right: 20px;
+    top: 140px;
+  }
+  .head-para {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Section 2 */
+  .secondSection .header h1 {
+    font-size: 46px;
+  }
+  .section-para {
+    margin-bottom: 8rem;
+  }
+  .choose-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .cat {
+    justify-content: flex-start;
+  }
+  .cards {
+    width: 290px;
+    height: 400px;
+  }
+  .section-change {
+    padding-top: 26.5rem;
+  }
+
+  /* Section 3 */
+  .stats-card h3 {
+    font-size: 40px;
+  }
+
+  /* Section 4 */
+  .main-steps {
+    gap: 3rem;
+  }
+  .stepText p {
+    width: 180px;
+  }
+  .reviews {
+    min-height: 520px;
+  }
+  .eachReview {
+    padding: 3rem 2rem;
+  }
+  .eachReview h1 {
+    font-size: 26px;
+    width: 100%;
+  }
+
+  /* FAQ – height must be auto so the open answer never gets clipped.
+     rightSide reserves room for the expanded answer so the page
+     doesn't jump when you hover. */
+  .FAQ {
+    gap: 3rem;
+    height: auto;
+    padding: 4rem var(--SECTION-PADD) 5rem;
+  }
+  .FAQ .leftSide h2 {
+    line-height: 1.15;
+  }
+  .leftSide p {
+    width: 240px;
+  }
+  .FAQ .rightSide {
+    flex: 1;
+    width: auto;
+    max-width: 470px;
+    min-height: 380px;
+  }
+  .question {
+    width: 100%;
+  }
+  .question:hover {
+    height: 150px;
+  }
+
+  /* Call to action */
+  .callSection .action {
+    height: 360px;
+    padding: 2.5rem;
+  }
+  .action h2 {
+    width: 58%;
+  }
+  .action img {
+    width: 400px;
+  }
+
+  /* Footer */
+  .footLinks {
+    margin-left: 0;
+    margin-top: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 768px  (tablets, portrait)
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --PADDING: 1.25rem;
+    --SECTION-PADD: 1.5rem;
+    --SECTION-HEAD: 34px;
+  }
+
+  nav {
+    margin: 0.75rem var(--PADDING);
+  }
+  nav .nav-links {
+    gap: 1rem;
+  }
+  .date-time .data {
+    display: none;
+  }
+
+  /* Header */
+  .box {
+    display: none;
+  }
+  header {
+    padding: 6rem var(--PADDING) 2.5rem;
+    gap: 1.25rem;
+  }
+  header h1 {
+    font-size: clamp(2.6rem, 9.5vw, 3.8rem);
+  }
+  header h1:nth-child(2) {
+    font-size: clamp(2.5rem, 9.2vw, 3.7rem);
+  }
+  .headers {
+    line-height: 1.1;
+  }
+  header .top-section {
+    height: auto;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .head-search {
+    width: 100%;
+    max-width: 520px;
+  }
+  .head-search svg {
+    flex-shrink: 0;
+  }
+  .head-search input {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Section 2 */
+  .secondSection {
+    padding: 5rem var(--SECTION-PADD) 3rem;
+  }
+  .secondSection .header {
+    line-height: 1.2;
+  }
+  .secondSection .header h1 {
+    font-size: 36px;
+  }
+  .section-para {
+    margin-bottom: 6rem;
+  }
+  .choose-section h2 {
+    letter-spacing: 1px;
+  }
+  .cards {
+    width: 260px;
+    height: 360px;
+    padding: 1.25rem;
+  }
+  .cards .down-details p {
+    font-size: 24px;
+  }
+  .section-change {
+    padding-top: 24rem;
+  }
+  .progression-line {
+    width: 60%;
+  }
+
+  /* Section 3 */
+  .thirdSection {
+    padding: 3.5rem var(--SECTION-PADD);
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-card,
+  .stats-image {
+    height: 150px;
+  }
+  .stats-image {
+    grid-column: 1 / -1;
+  }
+  .stats-card h3 {
+    font-size: 36px;
+  }
+  .small small {
+    margin-top: 3.5rem;
+  }
+  .selection-third div {
+    padding: 0.45rem 1.4rem;
+  }
+  .timeCards {
+    width: 300px;
+    height: 340px;
+  }
+  .section-change-Third {
+    margin-top: 2rem;
+  }
+
+  /* Section 4 */
+  .fourth-small small {
+    margin-top: 3rem;
+  }
+  .main-steps {
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  .lineThrough {
+    display: none;
+  }
+  .stepText p {
+    width: 240px;
+    font-size: 13px;
+  }
+  .reviews {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 24px;
+    margin-top: 3rem;
+  }
+  .reviews .image {
+    height: 280px;
+  }
+  .eachReview {
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+  .eachReview small {
+    font-size: 14px;
+  }
+  .eachReview h1 {
+    font-size: 24px;
+  }
+  .reviews .move-buttons {
+    transform: none;
+    padding-left: 0;
+  }
+
+  /* FAQ – stacked */
+  .FAQ {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 3.5rem var(--SECTION-PADD) 4rem;
+  }
+  .FAQ .leftSide p {
+    width: 100%;
+    max-width: 420px;
+  }
+  .FAQ .rightSide {
+    width: 100%;
+    max-width: none;
+  }
+  .question:hover {
+    height: 140px;
+  }
+
+  /* Call to action – image sits bottom-right, text on the left */
+  .callSection {
+    padding: 4rem var(--SECTION-PADD) 3rem;
+  }
+  .callSection .action {
+    height: auto;
+    min-height: 440px;
+    padding: 2.5rem 1.75rem;
+    border-radius: 30px;
+    overflow: hidden;
+    justify-content: flex-start;
+  }
+  .action h2 {
+    width: 62%;
+  }
+  .action p {
+    width: 62%;
+    font-size: 16px;
+    margin-bottom: 1.75rem;
+  }
+  .action img {
+    width: auto;
+    height: 85%;
+    right: 0;
+    top: auto;
+    bottom: 0;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem var(--PADDING) 7rem;
+  }
+  .topFoot {
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+  }
+  .footLinks {
+    margin: 2.5rem 0 0;
+    gap: 3rem;
+  }
+  .footLogo .logo-section {
+    transform-origin: left center;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 480px  (phones)
+   --------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --PADDING: 1rem;
+    --SECTION-PADD: 1.25rem;
+    --SECTION-HEAD: 28px;
+  }
+
+  /* Not enough room for the links next to the logo.
+     Replace with a menu button later (needs HTML + JS). */
+  nav {
+    padding-left: 1rem;
+  }
+  .nav-links {
+    display: none;
+  }
+
+  .data,
+  .nav-links {
+    display: none;
+  }
+  /* Header */
+  header {
+    padding-top: 5.5rem;
+    gap: 1rem;
+  }
+  header h1 {
+    font-size: clamp(2rem, 10.5vw, 2.7rem);
+  }
+  header h1:nth-child(2) {
+    font-size: clamp(1.9rem, 10vw, 2.6rem);
+  }
+  .head-para {
+    font-size: 0.9rem;
+  }
+  .head-search {
+    height: 46px;
+    padding-left: 1rem;
+    gap: 0.25rem;
+  }
+  .head-search svg {
+    width: 20px;
+  }
+  .head-search input {
+    font-size: 0.75rem;
+  }
+  .head-search .button {
+    padding: 0 1rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Section 2 */
+  .secondSection {
+    padding: 4.5rem var(--SECTION-PADD) 3rem;
+  }
+  .secondSection .header h1 {
+    font-size: 28px;
+  }
+  .section-para {
+    margin-bottom: 4rem;
+  }
+  .cat {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .cat div {
+    padding: 0.45rem 1.2rem;
+  }
+  .cards {
+    width: 220px;
+    height: 310px;
+    padding: 1rem;
+    border-radius: 20px;
+  }
+  .cards .down-details p {
+    font-size: 20px;
+  }
+  .section-change {
+    padding-top: 20.5rem;
+  }
+  .progression-line {
+    width: 55%;
+  }
+
+  /* Section 3 */
+  .thirdSection {
+    padding: 3rem var(--SECTION-PADD);
+  }
+  .stats {
+    gap: 0.75rem;
+  }
+  .stats-card,
+  .stats-image {
+    height: 140px;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  .stats-card h3 {
+    font-size: 32px;
+  }
+  .stats-card small {
+    font-size: 12px;
+  }
+  .stats-image p {
+    font-size: 15px;
+  }
+  .small small {
+    margin-top: 2.5rem;
+  }
+  .selection-third {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .thirdContainer {
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .timeCards {
+    width: 270px;
+    height: 320px;
+  }
+
+  /* Section 4 */
+  .fourthSection {
+    padding: 2.5rem var(--SECTION-PADD) 2rem;
+  }
+  .fourthSection h2 {
+    line-height: 1.25;
+  }
+  .fourthSection h2 span {
+    display: inline-block;
+  }
+  .stepImg {
+    width: 64px;
+    height: 64px;
+  }
+  .reviews .image {
+    height: 220px;
+  }
+  .eachReview h1 {
+    font-size: 20px;
+  }
+  .eachReview .person h4 {
+    font-size: 20px;
+  }
+
+  /* FAQ */
+  .FAQ {
+    padding: 3rem var(--SECTION-PADD) 3.5rem;
+  }
+  .eachQuestion h4 {
+    font-size: 14px;
+  }
+  .FAQ .rightSide {
+    min-height: 420px;
+  }
+  .FAQ .question p {
+    font-size: 0.78rem;
+  }
+  .question:hover {
+    height: 190px;
+  }
+
+  /* Call to action – text on top, image bottom-right */
+  .callSection {
+    padding: 3rem var(--SECTION-PADD) 2.5rem;
+  }
+  .callSection .action {
+    min-height: 480px;
+    padding: 2rem 1.25rem 11rem;
+  }
+  .action h2,
+  .action p {
+    width: 100%;
+  }
+  .action p {
+    margin-bottom: 1.5rem;
+  }
+  .action .button h5 {
+    font-size: 16px;
+  }
+  .action img {
+    height: 16rem;
+    right: -0.5rem;
+    bottom: -1.5rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem var(--PADDING) 6rem;
+  }
+  .footLinks {
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Accessibility – respect "reduce motion" system setting
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .container .group,
+  .head-scroll svg {
+    animation: none;
+  }
+  .question,
+  .eachQuestion svg {
+    transition: none;
+  }
+}
