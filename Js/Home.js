@@ -14,9 +14,16 @@ menuDrop.addEventListener("click", function () {
 
 dropBack.addEventListener("click", closeMenu);
 
-// Close the menu when the screen gets wide enough that the button is hidden
 window.addEventListener("resize", function () {
   if (getComputedStyle(menuDrop).display === "none") {
     closeMenu();
   }
 });
+
+async function loadExercises() {
+  const response = await fetch("/Data/Exercise.json");
+  const Exercise = await response.json();
+  console.log(Exercise);
+}
+
+loadExercises();
