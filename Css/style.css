@@ -31,7 +31,9 @@ body::-webkit-scrollbar {
   --PRIMARY2: #e1eb61;
   --NAV-BG: #171717e1;
   --MAIN-HEAD: #ffff;
+  --MAIN-HEAD2: #ffff;
   --PARA: #c2bfbfaf;
+  --PARA2: rgba(238, 232, 232, 0.87);
   --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #eee9e9;
   --INACTIVE-LINKS: #aaa4a4;
@@ -49,13 +51,15 @@ body::-webkit-scrollbar {
 
 /* DAY MODE */
 :root.day-mode {
-  --PRIMARY-COLOR: #dce85b;
-  --PRIMARY2: #cbd943;
+  --PRIMARY-COLOR: #f0fb6b;
+  --PRIMARY2: #e1eb61;
 
   --NAV-BG: rgba(255, 255, 255, 0.9);
 
   --MAIN-HEAD: #171717;
+  --MAIN-HEAD2: #ffff;
   --PARA: #686868;
+  --PARA2: rgba(238, 232, 232, 0.87);
   --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #333333;
   --INACTIVE-LINKS: #777777;
@@ -261,6 +265,17 @@ nav .mode-selector,
   left: -10px;
 }
 
+.mode-selector svg:nth-child(even) {
+  display: none;
+}
+
+.mode-selector.active svg:nth-child(odd) {
+  display: none;
+}
+.mode-selector.active svg:nth-child(even) {
+  display: block;
+}
+
 .nav-drop {
   color: var(--INACTIVE-LINKS);
   position: fixed;
@@ -365,7 +380,7 @@ header section {
 
 header h1 {
   font-size: 7rem;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-weight: 700;
 }
 
@@ -386,7 +401,7 @@ header h1:nth-child(2) {
 }
 
 .head-para {
-  color: var(--PARA);
+  color: var(--PARA2);
   width: 400px;
   text-align: center;
   z-index: 10;
@@ -421,7 +436,7 @@ header h1:nth-child(2) {
   background-color: transparent;
   outline: none;
   border: none;
-  color: var(--PARA);
+  color: var(--PARA2);
   font-size: 0.8rem;
   padding-left: 0.2rem;
 }
@@ -458,7 +473,7 @@ header h1:nth-child(2) {
   justify-content: center;
   gap: 0.2rem;
   flex-direction: column;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   opacity: 0.7;
   z-index: 10;
 }
@@ -471,7 +486,7 @@ header h1:nth-child(2) {
 }
 
 .head-scroll div {
-  border: 1px solid var(--BORDER);
+  border: 1px solid var(--MAIN-HEAD2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -481,6 +496,7 @@ header h1:nth-child(2) {
 
 .head-scroll svg {
   transform: scale(0.8);
+  color: var(--MAIN-HEAD2);
   animation: svgmove 1.2s ease-out infinite;
 }
 
@@ -681,10 +697,6 @@ header h1:nth-child(2) {
 
 .cards {
   border: 1px solid var(--BORDER);
-  /*   background-image: url(/Images/download\ \(2\).jfif);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat; */
   border-radius: 25px;
   width: 342px;
   height: 466px;
@@ -750,7 +762,7 @@ header h1:nth-child(2) {
 
 .top-strength div:first-child p {
   font-size: 0.85rem;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
 }
 
 .top-strength div:last-child {
@@ -762,7 +774,7 @@ header h1:nth-child(2) {
 }
 
 .top-strength div:last-child svg {
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   transform: scale(0.8);
 }
 .down-details {
@@ -771,7 +783,7 @@ header h1:nth-child(2) {
 .cards .down-details p {
   font-size: 30px;
   font-weight: 500;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
 }
 
 .cards .down-details p:last-child {
@@ -941,7 +953,7 @@ header h1:nth-child(2) {
 .stats-image p {
   z-index: 10;
   font-size: 17px;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-weight: 400;
 }
 
@@ -1109,7 +1121,7 @@ header h1:nth-child(2) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-size: 12px;
   background-color: rgba(67, 67, 67, 0.76);
 }
@@ -1126,7 +1138,7 @@ header h1:nth-child(2) {
 
 .time-top svg {
   transform: scale(0.6);
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
 }
 
 .first-row div {
@@ -1136,7 +1148,7 @@ header h1:nth-child(2) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-size: 12px;
   background-color: rgba(67, 67, 67, 0.76);
   width: fit-content;
@@ -1171,14 +1183,14 @@ header h1:nth-child(2) {
 }
 
 .second-row h4 {
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-size: 20px;
   font-weight: 500;
   padding-bottom: 0.3rem;
 }
 
 .second-row .cals {
-  color: var(--PARA);
+  color: var(--MAIN-HEAD2);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1204,7 +1216,7 @@ header h1:nth-child(2) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-size: 12px;
   background-color: transparent;
   width: fit-content;
@@ -1400,6 +1412,7 @@ header h1:nth-child(2) {
   display: grid;
   grid-template-columns: 2fr 2.5fr;
   transform: scale(0.8);
+  box-shadow: 1px 4px 5px hsl(0, 0%, 0%, 0.05);
 }
 
 .reviews img {
@@ -1552,7 +1565,7 @@ header h1:nth-child(2) {
 }
 
 .FAQ .leftSide h2 {
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   font-size: var(--SECTION-HEAD);
   font-weight: 400;
   line-height: 55px;
@@ -1576,7 +1589,7 @@ header h1:nth-child(2) {
 
 .leftSide p {
   font-size: 16px;
-  color: var(--PARA);
+  color: var(--PARA2);
   width: 300px;
 }
 
@@ -1592,7 +1605,7 @@ header h1:nth-child(2) {
 }
 
 .rightSide .eachQuestion {
-  color: var(--MAIN-HEAD);
+  color: var(--MAIN-HEAD2);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1610,7 +1623,7 @@ header h1:nth-child(2) {
 }
 
 .FAQ .question p {
-  color: var(--PARA);
+  color: var(--PARA2);
   font-size: 0.8rem;
 }
 
@@ -1653,6 +1666,7 @@ header h1:nth-child(2) {
   flex-direction: column;
   justify-content: center;
   position: relative;
+  box-shadow: 1px 4px 5px hsl(0, 0%, 0%, 0.2);
 }
 
 .action h2 {

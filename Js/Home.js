@@ -11,8 +11,16 @@ const percent = document.querySelector(".percent");
 const average = document.querySelector(".average");
 const duration = document.querySelector(".duration");
 const statCard = document.querySelector(".stats-card");
+
+const modeSelector = document.querySelector(".mode-selector");
+
 let count = 0;
 let timer = null;
+
+modeSelector.addEventListener("click", function () {
+  document.documentElement.classList.toggle("day-mode");
+  modeSelector.classList.toggle("active");
+});
 
 const reviews = document.querySelector(".reviews");
 const testimonials = [

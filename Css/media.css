@@ -700,6 +700,15 @@
     height: 320px;
   }
 
+  .thirdContainer .cals div {
+    font-size: 0.6rem;
+    justify-content: flex-start;
+  }
+
+  .thirdContainer .level {
+    font-size: 0.6rem;
+  }
+
   /* Section 4 */
   .fourthSection {
     padding: 2.5rem var(--SECTION-PADD) 2rem;
@@ -745,8 +754,9 @@
   .FAQ .question p {
     font-size: 0.78rem;
   }
+
   .question:hover {
-    height: 190px;
+    height: 150px;
   }
 
   /* Call to action – text on top, image bottom-right */
