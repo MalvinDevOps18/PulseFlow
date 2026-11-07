@@ -544,7 +544,7 @@
 @media (max-width: 480px) {
   :root {
     --PADDING: 1rem;
-    --SECTION-PADD: 1.25rem;
+    --SECTION-PADD: 1.3rem;
     --SECTION-HEAD: 28px;
   }
 
@@ -556,6 +556,10 @@
   .nav-links,
   .data {
     display: none;
+  }
+
+  .menu-drop {
+    display: flex;
   }
 
   /* Header */
