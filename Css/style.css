@@ -874,6 +874,19 @@ header h1:nth-child(2) {
   flex-direction: column;
   gap: 0.3rem;
   transform: scale(0.8);
+  animation: moveStats 0.8s ease both;
+  animation-timeline: view(100% 10%);
+}
+
+@keyframes moveStats {
+  from {
+    opacity: 0;
+    transform: scale(0) translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(0.8) translateY(0px);
+  }
 }
 
 .stats-image {
@@ -894,6 +907,8 @@ header h1:nth-child(2) {
   background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
+  animation: moveStats 0.8s ease both;
+  animation-timeline: view(100% 10%);
 }
 
 .stats-image p {
@@ -1450,7 +1465,7 @@ header h1:nth-child(2) {
   border-radius: 50%;
 }
 
-.reviews .move-buttons div:nth-button(2) {
+.move-buttons div:last-child {
   border: 1px solid var(--BORDER);
 }
 
