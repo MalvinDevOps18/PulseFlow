@@ -26,102 +26,25 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* ============================================================
-   THEME TOKENS
-   Dark is the default (:root). Light overrides live in
-   [data-theme="light"] below. Toggle by setting
-   document.documentElement.dataset.theme = "light" | "dark".
-   ============================================================ */
 :root {
-  color-scheme: dark;
-
-  /* brand (same in both themes) */
   --PRIMARY-COLOR: #f0fb6b;
   --PRIMARY2: #e1eb61;
-  --BLACK-TONE: #000000; /* always-black elements (CTA button, hover icons) */
-  --BLACK-TONED-TEXT: #171717; /* text that sits on the yellow */
-
-  /* theme-aware surfaces */
-  --BG: #000000; /* page / section background */
   --NAV-BG: #171717e1;
-  --DATE-BG: #101010; /* date + time pill */
-  --TOGGLE-BG: #101010; /* round theme-toggle button */
-  --SEMI-DARK-BG: rgba(0, 0, 0, 0.97);
-  --STATS-BG: rgba(23, 23, 23, 0.98);
-  --FOOTER-BG: rgba(0, 0, 0, 0.97);
-  --BOX: hsl(0, 0%, 9%, 0.7);
-
-  /* theme-aware text */
-  --MAIN-HEAD: #ffffff;
+  --MAIN-HEAD: #ffff;
   --PARA: #c2bfbfaf;
+  --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #eee9e9;
   --INACTIVE-LINKS: #aaa4a4;
-
-  /* theme-aware lines */
+  --BLACK-TONE: #000000;
+  --SEMI-DARK-BG: rgba(0, 0, 0, 0.97);
+  --STATS-BG: rgba(23, 23, 23, 0.98);
   --BORDER: #aaa4a463;
+  --DATE-BG: #101010;
   --NAV-BORDERS: #3c3c3c;
-  --FAQ-LINE: #aaa4a4;
-
-  /* fixed: things that stay dark in BOTH themes (hero image,
-     photo cards, review card, CTA button) */
-  --ON-DARK: #ffffff;
-  --ON-DARK-MUTED: #c2bfbfaf;
-  --ON-DARK-LINE: #aaa4a4;
-  --BORDER-ON-DARK: #aaa4a463;
-  --DARK-GLASS: #171717e1;
-
-  /* layout */
+  --BOX: hsl(0, 0%, 9%, 0.7);
   --PADDING: 4rem;
   --SECTION-PADD: 6rem;
   --SECTION-HEAD: 54px;
-}
-
-/* Light theme: values sampled from the screen recording */
-[data-theme="light"] {
-  color-scheme: light;
-
-  --BG: #ffffff;
-  --NAV-BG: #ffffffe1;
-  --DATE-BG: #ffffff;
-  --TOGGLE-BG: #f4f4f1;
-  --SEMI-DARK-BG: #ffffff;
-  --STATS-BG: #f4f4f1;
-  --FOOTER-BG: #f4f4f1;
-  --BOX: hsl(0, 0%, 9%, 0.7);
-
-  --MAIN-HEAD: #000000;
-  --PARA: #484845;
-  --SEARCH-TEXT: #171717;
-  --INACTIVE-LINKS: #555555;
-
-  --BORDER: #e8e8e8;
-  --NAV-BORDERS: #ebebeb;
-  --FAQ-LINE: #e6e6e6;
-}
-
-/* FAQ photo + dark overlay are not shown in light mode */
-[data-theme="light"] .FAQ {
-  background-image: none;
-}
-
-[data-theme="light"] .fback {
-  display: none;
-}
-
-body {
-  background-color: var(--BG);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-nav,
-nav .mode-selector,
-.data,
-footer {
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
 }
 
 nav {
@@ -342,6 +265,7 @@ nav .mode-selector,
   position: fixed;
   background-color: black;
   opacity: 0;
+  pointer-events: none; /* add this */
   mix-blend-mode: multiply;
   backdrop-filter: blur(4px);
   width: 100vw;
@@ -352,6 +276,7 @@ nav .mode-selector,
 
 .dropBack.active {
   opacity: 0.7;
+  pointer-events: auto; /* add this, so clicking the backdrop can still close the menu */
 }
 
 /*  Header */
@@ -372,8 +297,8 @@ header {
 }
 
 header .top-section {
-  background-color: var(--DARK-GLASS);
-  border: 1px solid var(--BORDER-ON-DARK);
+  background-color: var(--NAV-BG);
+  border: 1px solid var(--BORDER);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -382,8 +307,17 @@ header .top-section {
   width: fit-content;
   padding: 0 1.4rem;
   border-radius: 30px;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 0.8rem;
+}
+
+header section {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3rem;
 }
 
 .backdrop {
@@ -404,7 +338,7 @@ header .top-section {
 
 header h1 {
   font-size: 7rem;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-weight: 700;
 }
 
@@ -425,7 +359,7 @@ header h1:nth-child(2) {
 }
 
 .head-para {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   width: 400px;
   text-align: center;
   z-index: 10;
@@ -445,7 +379,7 @@ header h1:nth-child(2) {
   border-radius: 30px;
   gap: 0.5rem;
   width: fit-content;
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
   backdrop-filter: blur(2px);
 }
 
@@ -460,18 +394,17 @@ header h1:nth-child(2) {
   background-color: transparent;
   outline: none;
   border: none;
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   font-size: 0.8rem;
   padding-left: 0.2rem;
 }
 
 .head-search input::placeholder {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
 }
 
 .head-search .button {
   background-color: var(--PRIMARY-COLOR);
-  color: var(--BLACK-TONED-TEXT);
   height: 100%;
   display: flex;
   align-items: center;
@@ -484,6 +417,10 @@ header h1:nth-child(2) {
   cursor: pointer;
 }
 
+.head-search .button p:last-child {
+  display: none;
+}
+
 .head-search .button:hover {
   transform: scale(1.02);
 }
@@ -494,7 +431,7 @@ header h1:nth-child(2) {
   justify-content: center;
   gap: 0.2rem;
   flex-direction: column;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   opacity: 0.7;
   z-index: 10;
 }
@@ -507,7 +444,7 @@ header h1:nth-child(2) {
 }
 
 .head-scroll div {
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -539,9 +476,9 @@ header h1:nth-child(2) {
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
   border-radius: 30px;
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   z-index: 10;
   gap: 0.4rem;
   height: 33px;
@@ -747,7 +684,7 @@ header h1:nth-child(2) {
 }
 
 .cards .top-strength div {
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
   background-color: #161616;
   opacity: 0.76;
   mix-blend-mode: multiply;
@@ -763,7 +700,7 @@ header h1:nth-child(2) {
 
 .top-strength div:first-child p {
   font-size: 0.85rem;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
 }
 
 .top-strength div:last-child {
@@ -775,7 +712,7 @@ header h1:nth-child(2) {
 }
 
 .top-strength div:last-child svg {
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   transform: scale(0.8);
 }
 .down-details {
@@ -784,7 +721,7 @@ header h1:nth-child(2) {
 .cards .down-details p {
   font-size: 30px;
   font-weight: 500;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
 }
 
 .cards .down-details p:last-child {
@@ -929,7 +866,7 @@ header h1:nth-child(2) {
 .stats-image p {
   z-index: 10;
   font-size: 17px;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-weight: 400;
 }
 
@@ -1000,6 +937,7 @@ header h1:nth-child(2) {
   font-weight: 400;
   color: var(--MAIN-HEAD);
   z-index: 10;
+  width: 700px;
 }
 
 .thirdSection h2 span::before {
@@ -1090,19 +1028,19 @@ header h1:nth-child(2) {
 }
 
 .time-top div:first-child {
-  border: 1px solid var(--ON-DARK-LINE);
+  border: 1px solid var(--INACTIVE-LINKS);
   padding: 0.2rem 1rem;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 12px;
   background-color: rgba(67, 67, 67, 0.76);
 }
 
 .time-top div:last-child {
-  border: 1px solid var(--ON-DARK-LINE);
+  border: 1px solid var(--INACTIVE-LINKS);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1113,17 +1051,17 @@ header h1:nth-child(2) {
 
 .time-top svg {
   transform: scale(0.6);
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
 }
 
 .first-row div {
-  border: 1px solid var(--ON-DARK-LINE);
+  border: 1px solid var(--INACTIVE-LINKS);
   padding: 0.2rem 1rem;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 12px;
   background-color: rgba(67, 67, 67, 0.76);
   width: fit-content;
@@ -1158,14 +1096,14 @@ header h1:nth-child(2) {
 }
 
 .second-row h4 {
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 20px;
   font-weight: 500;
   padding-bottom: 0.3rem;
 }
 
 .second-row .cals {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1185,13 +1123,13 @@ header h1:nth-child(2) {
 }
 
 .second-row .level {
-  border: 1px solid var(--ON-DARK-LINE);
+  border: 1px solid var(--INACTIVE-LINKS);
   padding: 0.2rem 1rem;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 12px;
   background-color: transparent;
   width: fit-content;
@@ -1213,6 +1151,7 @@ header h1:nth-child(2) {
   align-items: center;
   gap: 1.5rem;
   margin-top: 2.5rem;
+  overflow: hidden;
 }
 
 .section-change-Third {
@@ -1220,7 +1159,7 @@ header h1:nth-child(2) {
 }
 
 .fourthSection {
-  background-color: var(--BG);
+  background-color: var(--BLACK-TONE);
   padding: 3rem var(--SECTION-PADD) 2rem;
 }
 
@@ -1294,7 +1233,7 @@ header h1:nth-child(2) {
   align-items: center;
   justify-content: center;
   position: relative;
-  background-color: var(--BG);
+  background-color: var(--BLACK-TONE);
   z-index: 10;
 }
 
@@ -1369,13 +1308,7 @@ header h1:nth-child(2) {
   height: 2px;
   background:
     linear-gradient(transparent, transparent) padding-box,
-    linear-gradient(
-        90deg,
-        var(--BG) 0%,
-        #e1eb61 30%,
-        #e1eb61 67%,
-        var(--BG) 100%
-      )
+    linear-gradient(90deg, #060700 0%, #e1eb61 30%, #e1eb61 67%, #000000 100%)
       border-box;
   top: 40px;
   left: 50%;
@@ -1386,7 +1319,7 @@ header h1:nth-child(2) {
 .reviews {
   width: 1176px;
   height: 708px;
-  border: 2px solid var(--BORDER-ON-DARK);
+  border: 2px solid var(--BORDER);
   overflow: hidden;
   border-radius: 30px;
   display: grid;
@@ -1418,7 +1351,7 @@ header h1:nth-child(2) {
 }
 
 .eachReview small {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   font-size: 20px;
   display: block;
 }
@@ -1431,21 +1364,21 @@ header h1:nth-child(2) {
 }
 
 .eachReview h1 {
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-weight: 500;
   font-size: 38px;
   width: 90%;
 }
 
 .eachReview .person h4 {
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   font-size: 24px;
   font-weight: 400;
   text-transform: capitalize;
 }
 
 .eachReview .person p {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   font-size: 15px;
 }
 
@@ -1470,8 +1403,8 @@ header h1:nth-child(2) {
   padding-left: 1rem;
 }
 
-.reviews .move-buttons svg {
-  color: var(--ON-DARK);
+.move-buttons svg {
+  color: var(--MAIN-HEAD);
   transform: scale(0.8);
 }
 
@@ -1485,11 +1418,11 @@ header h1:nth-child(2) {
 }
 
 .reviews .move-buttons div:nth-button(2) {
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
 }
 
 .reviews .move-buttons p {
-  color: var(--ON-DARK-MUTED);
+  color: var(--PARA);
   font-size: 11px;
   padding-left: 1rem;
   letter-spacing: 2px;
@@ -1612,7 +1545,7 @@ header h1:nth-child(2) {
   justify-content: flex-start;
   flex-direction: column;
   gap: 1.5rem;
-  border-bottom: 1px solid var(--FAQ-LINE);
+  border-bottom: 1px solid var(--INACTIVE-LINKS);
   padding-bottom: 0.5rem;
   height: 40px;
   overflow: hidden;
@@ -1630,7 +1563,7 @@ header h1:nth-child(2) {
 
 .callSection {
   padding: 8rem var(--SECTION-PADD) 5rem;
-  background-color: var(--BG);
+  background-color: var(--BLACK-TONE);
 }
 
 .callSection .action {
@@ -1649,7 +1582,6 @@ header h1:nth-child(2) {
 
 .action h2 {
   font-size: var(--SECTION-HEAD);
-  color: var(--BLACK-TONED-TEXT);
   font-weight: 500;
   width: 600px;
   padding-bottom: 0.4rem;
@@ -1667,7 +1599,7 @@ header h1:nth-child(2) {
 }
 
 .action .button {
-  color: var(--ON-DARK);
+  color: var(--MAIN-HEAD);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1676,7 +1608,7 @@ header h1:nth-child(2) {
   width: fit-content;
   padding: 0.9rem 1.5rem;
   border-radius: 30px;
-  border: 1px solid var(--BORDER-ON-DARK);
+  border: 1px solid var(--BORDER);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -1700,7 +1632,7 @@ header h1:nth-child(2) {
 
 footer {
   padding: 6rem var(--PADDING) 10rem;
-  background-color: var(--FOOTER-BG);
+  background-color: var(--SEMI-DARK-BG);
   position: relative;
   overflow: hidden;
 }
