@@ -47,6 +47,31 @@ body::-webkit-scrollbar {
   --SECTION-HEAD: 54px;
 }
 
+/* DAY MODE */
+:root.day-mode {
+  --PRIMARY-COLOR: #dce85b;
+  --PRIMARY2: #cbd943;
+
+  --NAV-BG: rgba(255, 255, 255, 0.9);
+
+  --MAIN-HEAD: #171717;
+  --PARA: #686868;
+  --BLACK-TONED-TEXT: #171717;
+  --SEARCH-TEXT: #333333;
+  --INACTIVE-LINKS: #777777;
+
+  --BLACK-TONE: #ffffff;
+  --SEMI-DARK-BG: #f5f5f0;
+  --STATS-BG: #ffffff;
+
+  --BORDER: rgba(0, 0, 0, 0.15);
+  --DATE-BG: #f0f0ed;
+  --NAV-BORDERS: #deded8;
+
+  --BOX: rgba(255, 255, 255, 0.8);
+  --TOGGLE-BG: #f0f0ed;
+}
+
 nav {
   display: flex;
   align-items: center;
@@ -255,10 +280,12 @@ nav .mode-selector,
   border-radius: 15px;
   padding: 1rem;
   transition: all 0.3s ease;
+  opacity: 0;
 }
 
 .nav-drop.active {
   transform: translateY(220px) translateX(-50%);
+  opacity: 1;
 }
 
 .dropBack {
@@ -532,7 +559,7 @@ header h1:nth-child(2) {
 }
 
 .secondSection {
-  background-color: black;
+  background-color: var(--BLACK-TONE);
   z-index: 10;
   padding: 7rem var(--SECTION-PADD) 5rem;
   position: relative;
@@ -796,7 +823,7 @@ header h1:nth-child(2) {
   top: 50%;
   transform: translateY(-50%);
   height: 4px;
-  width: 30%;
+  width: 0;
   background-color: var(--PRIMARY2);
   left: 0;
   border-radius: 10px;

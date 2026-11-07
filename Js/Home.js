@@ -2,6 +2,7 @@ const navDrop = document.querySelector(".nav-drop");
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");
 const cat = document.querySelector(".cat");
+const thirdContainer = document.querySelector(".thirdContainer");
 const group = document.querySelectorAll(".group");
 const moveButtons = document.querySelector(".section-change .move-buttons");
 
@@ -330,6 +331,74 @@ function reviewChange() {
 }
 reviewChange();
 
+function randomWords() {
+  let motivations = [
+    "Powerful",
+    "Build a Stronger",
+    "Rock Solid",
+    "Forge a Broader",
+    "Sculpt Your",
+    "Carve a Defined",
+    "Fuel Your",
+  ];
+  let intake = Math.floor(Math.random() * motivations.length);
+  return motivations[intake];
+}
+
+function randomMins() {
+  const workoutMins = [
+    "10 min",
+    "15 min",
+    "20 min",
+    "25 min",
+    "30 min",
+    "35 min",
+    "40 min",
+    "45 min",
+    "50 min",
+    "60 min",
+  ];
+  let timeIntake = workoutMins[Math.floor(Math.random() * workoutMins.length)];
+
+  return timeIntake;
+}
+
+function randomKcals() {
+  const workoutKcals = [
+    "80 kcal",
+    "120 kcal",
+    "160 kcal",
+    "200 kcal",
+    "240 kcal",
+    "280 kcal",
+    "320 kcal",
+    "360 kcal",
+    "400 kcal",
+    "480 kcal",
+  ];
+  let kcalIntake =
+    workoutKcals[Math.floor(Math.random() * workoutKcals.length)];
+
+  return kcalIntake;
+}
+
+function randomId() {
+  const newArray = [];
+
+  for (let i = 0; i < 30; i++) {
+    let randomaize = Math.floor(Math.random() * Exercise.length);
+    let occurance = newArray.some((s) => {
+      return s === Exercise[randomaize];
+    });
+
+    if (!occurance) {
+      newArray.push(Exercise[randomaize]);
+    }
+  }
+
+  return newArray;
+}
+
 reviews.addEventListener("click", function (e) {
   if (e.target.closest(".right")) {
     counter++;
@@ -420,14 +489,6 @@ window.addEventListener("resize", function () {
   }
 });
 
-const modeSelector = document.querySelector(".mode-selector");
-
-// 1. When the page loads, use the theme saved last time (if any)
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) {
-  document.documentElement.dataset.theme = savedTheme;
-}
-
 function categoriesSelect(index) {
   const eachCat = [...new Set(index.map((e) => e.category))].slice(0, 3);
 
@@ -468,6 +529,110 @@ function specIndex(index) {
   return onecat.splice(0, 1);
 }
 
+function mapping() {
+  let itemMap = randomId().map((r) => {
+    return ` <div class="timeCards">
+          <img
+            src="${IMG_BASE + r.images[0]}"
+            alt="img"
+          />
+          <div class="timeBack"></div>
+          <div class="time-sections">
+            <div class="time-top">
+              <div><p>${r.mechanic}</p></div>
+              <div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                  <path
+                    d="M11.29 20.66c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.3-2.28-5.85-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41zM5.21 6.16C6 5.38 7 4.99 8.01 4.99s2.01.39 2.79 1.17l.5.5c.39.39 1.02.39 1.41 0l.5-.5c1.56-1.56 4.02-1.56 5.59 0 1.56 1.57 1.56 4.02 0 5.58l-6.79 6.79-6.79-6.79a3.91 3.91 0 0 1 0-5.58Z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+            <div class="time-down">
+              <div class="first-row">
+                <div>${r.primaryMuscles[0]}</div>
+                <div>${r.secondaryMuscles[0]}</div>
+              </div>
+              <div class="second-row">
+                <h4>${r.primaryMuscles[0]} Burn</h4>
+                <div class="last">
+                  <div class="cals">
+                    <div>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                        <path
+                          d="M21 13c0-4.88-4.12-9-9-9s-9 4.12-9 9 4.12 9 9 9 9-4.12 9-9m-9 7c-3.79 0-7-3.21-7-7s3.21-7 7-7 7 3.21 7 7-3.21 7-7 7"
+                        ></path>
+                        <path
+                          d="M13 12V8h-2v6h6v-2zm5.7-9.71-.71.71-.71.71 1.51 1.5 1.5 1.5L21 6l.71-.71-1.51-1.5zM3.71 6.71l1.49-1.5 1.5-1.5L5.99 3l-.71-.71-1.49 1.5-1.5 1.5L3 6z"
+                        ></path>
+                      </svg>
+                      <p>${randomMins()}</p>
+                    </div>
+                    <div>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                        <path
+                          d="M17.55 7.17c-.29-.19-.65-.22-.97-.08-.31.14-.53.44-.58.78 0 .01-.08.57-.38 1.28-.06-.81-.27-1.69-.73-2.6-1.07-2.14-4.2-4.29-4.33-4.38a1 1 0 0 0-1.04-.04c-.33.18-.53.54-.52.92 0 .02.02 1.83-2.48 4.33C4.22 9.68 3 12.19 3 14.64 3 18.12 5.46 22 9 22c.38 0 .73-.21.89-.55s.13-.74-.09-1.05c-1.2-1.6-1.04-3.09-.55-4.21C9.95 19.75 12.09 22 15 22s6-1.96 6-7.5c0-4.98-3.31-7.24-3.45-7.33M15 20c-2.39 0-4-2.61-4-6.5 0-.39-.23-.75-.59-.91a1 1 0 0 0-.41-.09c-.24 0-.47.08-.66.25-1.28 1.12-2.99 3.64-2.3 6.49-1.23-1.02-2.05-2.9-2.05-4.59 0-1.9 1.02-3.93 2.94-5.85 1.59-1.59 2.36-2.99 2.73-4.03.91.76 1.99 1.78 2.44 2.69.72 1.43.71 2.87-.03 4.66-.16.39-.06.85.26 1.13s.78.33 1.15.12c1.65-.93 2.53-2.36 3-3.49.71.9 1.51 2.42 1.51 4.62 0 5.1-3.06 5.5-4 5.5Z"
+                        ></path>
+                      </svg>
+                      <p>${randomKcals()}</p>
+                    </div>
+                  </div>
+                  <div class="level"><p>${r.level}</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+  });
+  itemMap = itemMap.join("");
+  thirdContainer.innerHTML = itemMap;
+}
+
+const thirdButtons = document.querySelector(
+  ".section-change-Third .move-buttons",
+);
+
+thirdButtons.addEventListener("click", function (e) {
+  const card = thirdContainer.querySelector(".timeCards");
+  const step = card.offsetWidth + 24; // one card plus the 1.5rem gap
+
+  if (e.target.closest(".right")) {
+    thirdContainer.scrollBy({ left: step, behavior: "smooth" });
+  } else if (e.target.closest(".left")) {
+    thirdContainer.scrollBy({ left: -step, behavior: "smooth" });
+  }
+});
+
+const bar = document.querySelector(
+  ".section-change-Third .progression-line div",
+);
+
+thirdContainer.addEventListener("scroll", function () {
+  const seen = thirdContainer.scrollLeft + thirdContainer.clientWidth;
+  bar.style.width = (seen / thirdContainer.scrollWidth) * 100 + "%";
+});
+
 function movingRow(id) {
   let newRow = Exercise.filter((f) => f.category === id);
 
@@ -493,7 +658,7 @@ function movingRow(id) {
               </div>
             </div>
             <div class="down-details">
-              <p>Rock Solid</p>
+              <p>${randomWords()}</p>
               <p>${n.primaryMuscles}</p>
             </div>
           </div>`;
@@ -511,6 +676,8 @@ async function loadExercises() {
   console.log(Exercise);
   categoriesSelect(Exercise);
   movingRow("strength");
+  console.log(randomId());
+  mapping();
 }
 
 loadExercises();
