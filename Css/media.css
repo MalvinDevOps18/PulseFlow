@@ -12,8 +12,10 @@
    Breakpoints: 1200px · 992px · 768px · 480px
    ========================================================= */
 
-/* Stops the callout image from causing sideways scrolling */
-.callSection {
+/* Stops the callout image and the cards carousel from causing sideways
+   scrolling (the carousel made the page ~1760px wide on a 400px screen) */
+.callSection,
+.secondSection {
   overflow-x: clip;
 }
 
@@ -546,19 +548,16 @@
     --SECTION-HEAD: 28px;
   }
 
-  /* Not enough room for the links next to the logo.
-     Replace with a menu button later (needs HTML + JS). */
+  /* Not enough room for the links or the date/time next to the logo.
+     Replace the links with a menu button later (needs HTML + JS). */
   nav {
     padding-left: 1rem;
   }
-  .nav-links {
+  .nav-links,
+  .data {
     display: none;
   }
 
-  .data,
-  .nav-links {
-    display: none;
-  }
   /* Header */
   header {
     padding-top: 5.5rem;
