@@ -1847,6 +1847,10 @@ footer {
   gap: 0.5rem;
 }
 
+.footLinks div a {
+  text-decoration: none;
+}
+
 footer h1 {
   position: absolute;
   font-size: 300px;
