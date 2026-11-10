@@ -1,0 +1,443 @@
+@media (max-width: 1200px) {
+  :root {
+    --PADDING: 2.5rem;
+    --SECTION-PADD: 3rem;
+    --SECTION-HEAD: 48px;
+  }
+
+  nav .nav-links {
+    gap: 1.6rem;
+  }
+
+  header h1 {
+    font-size: 100px;
+  }
+
+  /* Journey section: heading/CTA on top, timeline underneath */
+  .thirdSection {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+  }
+
+  .thirdLeft {
+    gap: 2.5rem;
+  }
+
+  /* Workouts section: text on top, images underneath */
+  .fourthSection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leftFourth {
+    flex: none;
+    width: 100%;
+  }
+
+  .rightSide {
+    width: 100%;
+    max-width: 616px;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 992px  ·  tablets portrait
+   --------------------------------------------------------- */
+@media (max-width: 992px) {
+  :root {
+    --PADDING: 2rem;
+    --SECTION-PADD: 2.5rem;
+    --SECTION-HEAD: 42px;
+  }
+
+  nav .nav-links {
+    gap: 1.2rem;
+  }
+
+  header {
+    padding: 10rem var(--PADDING);
+  }
+
+  header h1 {
+    font-size: 88px;
+  }
+
+  .secondSection h2 {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .section-para {
+    gap: 3rem;
+  }
+
+  /* Timeline: slightly narrower text + shorter connectors */
+  .roundText {
+    width: 220px;
+    left: calc(50% + 100px);
+  }
+
+  .roundText:nth-child(7),
+  .roundText:nth-child(9) {
+    right: calc(50% + 100px);
+  }
+
+  .roundPoints::before {
+    width: 90px;
+  }
+
+  .roundPoints:hover::before {
+    width: 110px;
+  }
+
+  /* Maker card */
+  .creator .texts {
+    padding: 2.5rem;
+  }
+
+  .creator .texts h2 {
+    font-size: 32px;
+    margin-top: 2rem;
+  }
+
+  .creator .texts p {
+    font-size: 1rem;
+  }
+
+  .creator .texts img {
+    width: 180px;
+  }
+
+  /* Footer */
+  footer h1 {
+    font-size: 200px;
+    bottom: -50px;
+  }
+
+  .topFoot {
+    margin: 0;
+  }
+
+  .footLinks {
+    margin-left: 0;
+    margin-top: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 900px  ·  navigation switches to the dropdown menu
+   --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-drop {
+    display: flex;
+  }
+
+  .date-time {
+    gap: 0.6rem;
+  }
+
+  .nav-drop a {
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+  }
+}
+
+/* the dropdown only exists on small screens */
+@media (min-width: 901px) {
+  .nav-drop {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 768px  ·  large phones / small tablets
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --PADDING: 1.5rem;
+    --SECTION-PADD: 2rem;
+    --SECTION-HEAD: 36px;
+  }
+
+  nav {
+    margin: 0.75rem var(--PADDING);
+  }
+  nav .nav-links {
+    gap: 1rem;
+  }
+  .date-time .data {
+    display: none;
+  }
+
+  /* Header */
+  header {
+    padding: 9rem var(--PADDING) 6rem;
+  }
+
+  header h1 {
+    font-size: 72px;
+  }
+
+  .head-para {
+    width: 100%;
+    max-width: 600px;
+    font-size: 0.95rem;
+  }
+
+  /* Section spacing */
+  .secondSection,
+  .thirdSection,
+  .fourthSection,
+  .devSection {
+    padding: 3.5rem var(--SECTION-PADD);
+  }
+
+  /* Second section: paragraphs stack */
+  .secondSection h2 {
+    max-width: none;
+  }
+
+  .section-para {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .section-para p:last-child {
+    padding-top: 0;
+  }
+
+  /* Third section: timeline moves to a single line on the left */
+  .thirdRight {
+    justify-content: flex-start;
+    height: calc(var(--TOP) * 4 + 220px);
+  }
+
+  .thirdRight::before {
+    margin-left: 11px;
+  }
+
+  .roundPoints {
+    left: 12px;
+  }
+
+  .roundPoints:nth-child(even) {
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  .roundPoints::before {
+    width: 36px;
+  }
+
+  .roundPoints:hover::before {
+    width: 46px;
+  }
+
+  .roundText,
+  .roundText:nth-child(7),
+  .roundText:nth-child(9) {
+    left: 52px;
+    right: 0;
+    width: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .roundText h4 {
+    font-size: 18px;
+  }
+
+  /* Fourth section */
+  .leftFourth .para {
+    max-width: none;
+  }
+
+  /* Maker card: image on top, text underneath */
+  .creator {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 30px;
+  }
+
+  .creator > img {
+    height: 280px;
+  }
+
+  .creator::before {
+    width: 100%;
+    height: 280px;
+  }
+
+  .creator .texts {
+    padding: 2rem 1.5rem 2.5rem;
+    gap: 1.2rem;
+  }
+
+  .creator .texts h2 {
+    font-size: 28px;
+    margin-top: 0;
+  }
+
+  .creator .texts p {
+    font-size: 0.95rem;
+  }
+
+  .creator .texts img {
+    width: 100px;
+    top: auto;
+    bottom: -30px;
+    right: -25px;
+    animation-name: popInSmall;
+  }
+
+  @keyframes popInSmall {
+    from {
+      opacity: 0;
+      bottom: -120px;
+      right: -120px;
+    }
+    to {
+      opacity: 1;
+      bottom: -30px;
+      right: -25px;
+    }
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem var(--PADDING) 7rem;
+  }
+
+  footer h1 {
+    font-size: 120px;
+    left: -10px;
+    bottom: -30px;
+  }
+
+  .topFoot {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .footLogo .logo-section {
+    transform-origin: left center;
+  }
+
+  .footLinks {
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 480px  ·  phones
+   --------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --PADDING: 1.2rem;
+    --SECTION-PADD: 1.4rem;
+    --SECTION-HEAD: 28px;
+  }
+
+  /* Nav: logo + theme toggle + menu button only */
+  nav {
+    padding-left: 1rem;
+  }
+  .nav-links,
+  .data {
+    display: none;
+  }
+
+  .menu-drop {
+    display: flex;
+  }
+
+  /* Header */
+  header {
+    padding: 8rem var(--PADDING) 5rem;
+  }
+
+  header h1 {
+    font-size: 56px;
+  }
+
+  .head-para {
+    font-size: 0.9rem;
+  }
+
+  /* Section spacing */
+  .secondSection,
+  .thirdSection,
+  .fourthSection,
+  .devSection {
+    padding: 3rem var(--SECTION-PADD);
+  }
+
+  .thirdLeft {
+    gap: 2rem;
+  }
+
+  /* Images + stat card */
+  .rightSide {
+    max-width: none;
+  }
+
+  .connectCard {
+    min-width: 96px;
+    min-height: 68px;
+  }
+
+  .connectCard h3 {
+    font-size: 24px;
+  }
+
+  .connectCard p {
+    font-size: 0.65rem;
+  }
+
+  /* Maker card */
+  .creator {
+    border-radius: 24px;
+  }
+
+  .creator > img,
+  .creator::before {
+    height: 240px;
+  }
+
+  .creator .texts {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .creator .texts h2 {
+    font-size: 24px;
+  }
+
+  /* Footer */
+  footer h1 {
+    font-size: 80px;
+    bottom: -20px;
+  }
+
+  .footLinks {
+    gap: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Respect "reduce motion" settings
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .roundPoints::after,
+  .creator .texts img {
+    animation: none;
+  }
+}

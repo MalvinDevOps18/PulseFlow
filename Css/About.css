@@ -303,6 +303,24 @@ nav .mode-selector,
   opacity: 1;
 }
 
+.dropBack {
+  position: fixed;
+  background-color: black;
+  opacity: 0;
+  pointer-events: none; /* add this */
+  mix-blend-mode: multiply;
+  backdrop-filter: blur(4px);
+  width: 100vw;
+  height: 200vh;
+  z-index: 20;
+  transition: all 0.3s ease;
+}
+
+.dropBack.active {
+  opacity: 0.7;
+  pointer-events: auto; /* add this, so clicking the backdrop can still close the menu */
+}
+
 /*  Header */
 header {
   padding: 12.5rem var(--PADDING);
@@ -480,7 +498,13 @@ header h1 span {
   content: "";
   width: 2px;
   height: 100%;
-  background-color: var(--PRIMARY2);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--PRIMARY2) 15%,
+    var(--PRIMARY2) 85%,
+    transparent
+  );
 }
 
 /* POINTS (children 1 to 5) */
@@ -493,6 +517,11 @@ header h1 span {
   top: 60px;
   left: 50%;
   transform: translateX(-50%) scale(0.9);
+  box-shadow:
+    0 0 8px var(--PRIMARY2),
+    0 0 20px rgba(225, 235, 97, 0.5);
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
 .roundPoints::before {
@@ -504,6 +533,7 @@ header h1 span {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
+  transition: width 0.3s ease;
 }
 
 .roundPoints:nth-child(2) {
@@ -521,6 +551,55 @@ header h1 span {
 
 .roundPoints:nth-child(even) {
   transform: translateX(-50%) scale(0.9) rotateZ(-180deg);
+}
+
+/* pulsing ring */
+.roundPoints::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--PRIMARY-COLOR);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* each point pulses a little later than the one before */
+.roundPoints:nth-child(2)::after {
+  animation-delay: 0.5s;
+}
+.roundPoints:nth-child(3)::after {
+  animation-delay: 1s;
+}
+.roundPoints:nth-child(4)::after {
+  animation-delay: 1.5s;
+}
+.roundPoints:nth-child(5)::after {
+  animation-delay: 2s;
+}
+
+/* hover: brighter glow and a longer connector */
+.roundPoints:hover {
+  box-shadow:
+    0 0 12px var(--PRIMARY-COLOR),
+    0 0 35px var(--PRIMARY-COLOR);
+}
+
+.roundPoints:hover::before {
+  width: 130px;
 }
 
 /* TEXTS (children 6 to 10) */
@@ -570,4 +649,383 @@ header h1 span {
   right: calc(50% + 120px);
   align-items: flex-end;
   text-align: right;
+}
+
+/* FOURTHSECTION */
+.fourthSection {
+  padding: 5rem var(--SECTION-PADD);
+  background-color: var(--BLACK-TONE);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftFourth h2 {
+  font-size: var(--SECTION-HEAD);
+  color: var(--MAIN-HEAD);
+  font-weight: 400;
+  width: 550px;
+}
+
+.leftFourth h2 span {
+  color: var(--PRIMARY-COLOR);
+}
+
+.leftFourth .para {
+  color: var(--PARA);
+  font-size: 0.9rem;
+  width: 480px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+  flex-direction: column;
+  padding-top: 0.5rem;
+  padding-bottom: 1.2rem;
+}
+
+.leftFourth div:last-child {
+  border: 1px solid var(--PRIMARY-COLOR);
+  background-color: var(--BLACK-TONE);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 191px;
+  color: var(--PRIMARY-COLOR);
+}
+
+.leftFourth div:last-child:hover {
+  background-color: var(--PRIMARY-COLOR);
+  color: var(--BLACK-TONE);
+}
+
+/* RIGHT SIDE (images + card) */
+.rightSide {
+  position: relative;
+  width: 616px;
+  height: 410px;
+}
+
+.rightSide img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* big image, top left */
+.rightSide img:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 445px;
+  height: 270px;
+}
+
+/* small image, bottom right */
+.rightSide img:nth-child(2) {
+  bottom: 0;
+  right: 0;
+  width: 260px;
+  height: 182px;
+}
+
+/* white card overlapping both images */
+.connectCard {
+  position: absolute;
+  top: 259px;
+  left: 235px;
+  width: 161px;
+  height: 102px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.connectCard h3 {
+  color: var(--PRIMARY-COLOR);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.connectCard p {
+  color: var(--BLACK-TONED-TEXT);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.devSection {
+  padding: 5rem var(--SECTION-PADD);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--BLACK-TONE);
+}
+
+.creator {
+  width: 1250px;
+  height: 500px;
+  border: 2px solid var(--BORDER);
+  overflow: hidden;
+  border-radius: 50px;
+  display: grid;
+  grid-template-columns: 2.5fr 2.5fr;
+  transform: scale(0.8);
+  box-shadow: 1px 4px 5px hsl(0, 0%, 0%, 0.05);
+  position: relative;
+}
+
+.creator img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.creator::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; /* covers only the image column */
+  height: 100%;
+  background-color: rgba(16, 16, 16, 0.49);
+  mix-blend-mode: overlay;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.creator .texts h2 {
+  color: var(--MAIN-HEAD2);
+  font-size: 40px;
+  font-weight: 400;
+  margin-top: 4rem;
+}
+
+.creator .texts p {
+  color: var(--PARA2);
+  font-size: 1.2rem;
+}
+
+.creator .texts {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem;
+  position: relative;
+}
+
+.creator .texts img {
+  position: absolute;
+  top: -50px; /* negative = part of the image sits outside the card and gets clipped */
+  right: -40px;
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-135deg);
+  z-index: 5;
+  pointer-events: none;
+  animation: popIn 0.8s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    top: -150px;
+    right: -150px;
+  }
+  to {
+    opacity: 1;
+    top: -50px;
+    right: -40px;
+  }
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.icons div {
+  border: 1px solid var(--BORDER);
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: scale(0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icons svg {
+  color: var(--MAIN-HEAD);
+  transform: scale(0.9);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.icons div:hover {
+  transform: scale(0.9);
+  background-color: var(--PRIMARY2);
+}
+
+.icons div:hover svg {
+  color: var(--BLACK-TONE);
+  transform: scale(1);
+}
+
+footer {
+  padding: 6rem var(--PADDING) 10rem;
+  background-color: var(--SEMI-DARK-BG);
+  position: relative;
+  overflow: hidden;
+}
+
+.footLogo h3 {
+  color: var(--MAIN-HEAD);
+  font-size: 1rem;
+}
+
+.footLogo h3 span {
+  font-weight: 200;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.footLogo p {
+  color: var(--PARA);
+  font-size: 13px;
+}
+
+.footLogo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footLogo .logo-section {
+  transform: scale(1.3);
+}
+
+.footIcons h3 {
+  font-size: 24px;
+  color: var(--MAIN-HEAD);
+  font-weight: 400;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+.footIcons .icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.footIcons .icons div {
+  border: 1px solid var(--BORDER);
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: scale(0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footIcons svg {
+  color: var(--MAIN-HEAD);
+  transform: scale(0.9);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.footIcons {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.icons div:hover {
+  transform: scale(0.9);
+  background-color: var(--PRIMARY2);
+}
+
+.icons div:hover svg {
+  color: var(--BLACK-TONE);
+  transform: scale(1);
+}
+
+.topFoot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 5rem;
+}
+
+.footLinks p {
+  color: var(--INACTIVE-LINKS);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footLinks p:hover {
+  opacity: 1;
+}
+
+.footLinks h5 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--PARA);
+}
+
+.footLinks {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4rem;
+  margin-left: 42rem;
+  margin-top: 2rem;
+}
+
+.footLinks div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footLinks div a {
+  text-decoration: none;
+}
+
+footer h1 {
+  position: absolute;
+  font-size: 300px;
+  left: -20px;
+  color: var(--PARA);
+  opacity: 0.1;
+  bottom: -80px;
 }
