@@ -25,10 +25,10 @@
   }
 
   /* Workouts section: text on top, images underneath */
-  .fourthSection {
+  /* .fourthSection {
     flex-direction: column;
     align-items: flex-start;
-  }
+  } */
 
   .leftFourth {
     flex: none;
@@ -72,7 +72,44 @@
     gap: 3rem;
   }
 
-  /* Timeline: slightly narrower text + shorter connectors */
+  /* --- FOURTH SECTION FIX --- */
+  .fourthSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.5rem;
+  }
+
+  .rightSide {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: 616 / 410; /* Keeps original proportions */
+  }
+
+  .rightSide img:nth-child(1) {
+    width: 72%;
+    height: 65%;
+  }
+
+  .rightSide img:nth-child(2) {
+    width: 42%;
+    height: 44%;
+  }
+
+  .connectCard {
+    top: 58%;
+    left: 38%;
+    width: 32%;
+    height: auto;
+    padding: 0.8rem 0.4rem;
+  }
+
+  .connectCard h3 {
+    font-size: 26px;
+  }
+  /* -------------------------- */
+
+  /* Timeline adjustments */
   .roundText {
     width: 220px;
     left: calc(50% + 100px);
@@ -124,7 +161,6 @@
     margin-top: 3rem;
   }
 }
-
 /* ---------------------------------------------------------
    ≤ 900px  ·  navigation switches to the dropdown menu
    --------------------------------------------------------- */
@@ -344,10 +380,11 @@
   :root {
     --PADDING: 1.2rem;
     --SECTION-PADD: 1.4rem;
-    --SECTION-HEAD: 28px;
+    --SECTION-HEAD: 25px;
+    --F-PARA: 11px;
+    --F-SMALL-TOPIC: 13px;
   }
 
-  /* Nav: logo + theme toggle + menu button only */
   nav {
     padding-left: 1rem;
   }
@@ -360,7 +397,6 @@
     display: flex;
   }
 
-  /* Header */
   header {
     padding: 8rem var(--PADDING) 5rem;
   }
@@ -373,7 +409,6 @@
     font-size: 0.9rem;
   }
 
-  /* Section spacing */
   .secondSection,
   .thirdSection,
   .fourthSection,
@@ -381,26 +416,48 @@
     padding: 3rem var(--SECTION-PADD);
   }
 
+  .section-para {
+    font-size: 11px;
+  }
+
+  .section-para p:last-child {
+    display: none;
+  }
+
   .thirdLeft {
     gap: 2rem;
   }
 
-  /* Images + stat card */
+  /* Fourth section images on mobile */
   .rightSide {
-    max-width: none;
+    width: 100%;
+    height: 320px;
+  }
+
+  .rightSide img:nth-child(1) {
+    width: 755px;
+    max-width: 280px;
+    height: 180px;
+  }
+
+  .rightSide img:nth-child(2) {
+    width: 180px;
+    height: 120px;
   }
 
   .connectCard {
-    min-width: 96px;
-    min-height: 68px;
+    top: 150px;
+    left: 140px;
+    width: 110px;
+    height: 75px;
   }
 
   .connectCard h3 {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .connectCard p {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
   }
 
   /* Maker card */
@@ -418,20 +475,23 @@
   }
 
   .creator .texts h2 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   /* Footer */
-  footer h1 {
-    font-size: 80px;
-    bottom: -20px;
+  footer {
+    padding: 3rem var(--PADDING) 4rem;
   }
-
   .footLinks {
     gap: 2rem;
   }
-}
 
+  footer h1 {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4.5rem;
+  }
+}
 /* ---------------------------------------------------------
    Respect "reduce motion" settings
    --------------------------------------------------------- */

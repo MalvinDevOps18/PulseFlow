@@ -46,7 +46,9 @@ body::-webkit-scrollbar {
   --PADDING: 4rem;
   --SECTION-PADD: 6rem;
   --SECTION-HEAD: 54px;
+  --F-PARA: 0.9rem;
   --TOP: 190px;
+  --F-SMALL-TOPIC: 20px;
 }
 
 /* DAY MODE */
@@ -368,6 +370,7 @@ header h1 span {
   z-index: 10;
   font-size: 1rem;
   font-style: italic;
+  font-size: var(--F-PARA);
 }
 
 /* SSCOND SECTION */
@@ -394,7 +397,7 @@ header h1 span {
   text-align: justify;
   width: 100%;
   justify-content: space-between;
-  font-size: 0.9rem;
+  font-size: var(--F-PARA);
   gap: 7rem;
   font-style: normal;
   line-height: 20px;
@@ -618,13 +621,13 @@ header h1 span {
 .roundText h4 {
   color: var(--PRIMARY2);
   font-weight: 500;
-  font-size: 20px;
+  font-size: var(--F-SMALL-TOPIC);
 }
 
 .roundText p {
   color: var(--PARA2);
   opacity: 0.8;
-  font-size: 13px;
+  font-size: var(--F-PARA);
   line-height: 1.4;
 }
 
@@ -658,13 +661,13 @@ header h1 span {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 5rem;
 }
 
 .leftFourth h2 {
   font-size: var(--SECTION-HEAD);
   color: var(--MAIN-HEAD);
   font-weight: 400;
-  width: 550px;
 }
 
 .leftFourth h2 span {
@@ -673,8 +676,7 @@ header h1 span {
 
 .leftFourth .para {
   color: var(--PARA);
-  font-size: 0.9rem;
-  width: 480px;
+  font-size: var(--F-PARA);
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -682,6 +684,7 @@ header h1 span {
   flex-direction: column;
   padding-top: 0.5rem;
   padding-bottom: 1.2rem;
+  max-width: clamp(300px, 45vw, 550px);
 }
 
 .leftFourth div:last-child {
@@ -705,7 +708,6 @@ header h1 span {
   color: var(--BLACK-TONE);
 }
 
-/* RIGHT SIDE (images + card) */
 .rightSide {
   position: relative;
   width: 616px;
@@ -718,7 +720,6 @@ header h1 span {
   border-radius: 8px;
 }
 
-/* big image, top left */
 .rightSide img:nth-child(1) {
   top: 0;
   left: 0;
@@ -726,15 +727,13 @@ header h1 span {
   height: 270px;
 }
 
-/* small image, bottom right */
 .rightSide img:nth-child(2) {
-  bottom: 0;
-  right: 0;
+  bottom: -20px; /* Adjust this value to move it up or down */
+  right: -20px; /* Adjust this value to shift it left or right */
   width: 260px;
   height: 182px;
 }
 
-/* white card overlapping both images */
 .connectCard {
   position: absolute;
   top: 259px;
@@ -813,7 +812,7 @@ header h1 span {
 
 .creator .texts p {
   color: var(--PARA2);
-  font-size: 1.2rem;
+  font-size: calc(var(--F-PARA) + 2px);
 }
 
 .creator .texts {
