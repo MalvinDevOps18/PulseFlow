@@ -33,7 +33,7 @@ body::-webkit-scrollbar {
   --MAIN-HEAD: #ffff;
   --MAIN-HEAD2: #ffff;
   --PARA: #c2bfbfaf;
-  --PARA2: rgba(238, 232, 232, 0.87);
+  --PARA2: rgba(206, 204, 204, 0.87);
   --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #eee9e9;
   --INACTIVE-LINKS: #aaa4a4;
@@ -59,7 +59,7 @@ body::-webkit-scrollbar {
   --MAIN-HEAD: #171717;
   --MAIN-HEAD2: #ffff;
   --PARA: #686868;
-  --PARA2: rgba(238, 232, 232, 0.87);
+  --PARA2: rgba(206, 204, 204, 0.87);
   --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #333333;
   --INACTIVE-LINKS: #777777;
@@ -366,9 +366,9 @@ header section {
   position: absolute;
   width: 100%;
   height: 100%;
-  background-color: #212020;
-  opacity: 0.45;
-  background-blend-mode: multiply;
+  background-color: rgba(33, 32, 32, 0.2);
+  opacity: 1;
+  mix-blend-mode: multiply;
   top: 0;
 }
 
@@ -401,7 +401,7 @@ header h1:nth-child(2) {
 }
 
 .head-para {
-  color: var(--PARA2);
+  color: var(--MAIN-HEAD2);
   width: 400px;
   text-align: center;
   z-index: 10;
