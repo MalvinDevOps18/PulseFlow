@@ -13,7 +13,6 @@
     font-size: 100px;
   }
 
-  /* Journey section: heading/CTA on top, timeline underneath */
   .thirdSection {
     flex-direction: column;
     align-items: stretch;
@@ -22,22 +21,6 @@
 
   .thirdLeft {
     gap: 2.5rem;
-  }
-
-  /* Workouts section: text on top, images underneath */
-  /* .fourthSection {
-    flex-direction: column;
-    align-items: flex-start;
-  } */
-
-  .leftFourth {
-    flex: none;
-    width: 100%;
-  }
-
-  .rightSide {
-    width: 100%;
-    max-width: 616px;
   }
 }
 
@@ -75,8 +58,22 @@
   /* --- FOURTH SECTION FIX --- */
   .fourthSection {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 3.5rem;
+  }
+
+  .leftFourth {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .leftFourth .para {
+    width: 80%;
+    max-width: fit-content;
   }
 
   .rightSide {
@@ -292,14 +289,27 @@
   }
 
   /* Fourth section */
+  .fourthSection {
+    gap: 2.5rem;
+  }
+
   .leftFourth .para {
     max-width: none;
+  }
+
+  .connectCard h3 {
+    font-size: 26px;
+  }
+
+  .connectCard p {
+    font-size: 0.7rem;
   }
 
   /* Maker card: image on top, text underneath */
   .creator {
     grid-template-columns: 1fr;
     min-height: 0;
+    height: auto;
     border-radius: 30px;
   }
 
@@ -313,7 +323,7 @@
   }
 
   .creator .texts {
-    padding: 2rem 1.5rem 2.5rem;
+    padding: 2rem 1.5rem 5rem;
     gap: 1.2rem;
   }
 
@@ -329,9 +339,10 @@
   .creator .texts img {
     width: 100px;
     top: auto;
-    bottom: -30px;
-    right: -25px;
+    bottom: -10px;
+    right: 10px;
     animation-name: popInSmall;
+    transform: rotateZ(0deg) scale(1.2);
   }
 
   @keyframes popInSmall {
@@ -342,8 +353,8 @@
     }
     to {
       opacity: 1;
-      bottom: -30px;
-      right: -25px;
+      bottom: -10px;
+      right: 10px;
     }
   }
 
@@ -380,7 +391,7 @@
   :root {
     --PADDING: 1.2rem;
     --SECTION-PADD: 1.4rem;
-    --SECTION-HEAD: 25px;
+    --SECTION-HEAD: 24px;
     --F-PARA: 11px;
     --F-SMALL-TOPIC: 13px;
   }
@@ -402,11 +413,12 @@
   }
 
   header h1 {
-    font-size: 56px;
+    font-size: clamp(2rem, 10.5vw, 2.7rem);
   }
 
   .head-para {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    width: 85%;
   }
 
   .secondSection,
@@ -429,27 +441,67 @@
   }
 
   /* Fourth section images on mobile */
+  /* Fourth section on phones */
+  .fourthSection {
+    gap: 2rem;
+  }
+
+  .leftFourth .para {
+    line-height: 1.6;
+  }
+
+  /* second paragraph is hidden to keep the section short
+     (delete this rule if you want both paragraphs back) */
+  .leftFourth .para p:last-child {
+    display: none;
+  }
+
+  /* full-width button is easier to tap */
+  .leftFourth div:last-child {
+    width: 100%;
+  }
+
+  /* Image collage: nothing overlaps the edges any more.
+     big photo top-left, small photo bottom-right, card fills the gap */
   .rightSide {
     width: 100%;
-    height: 320px;
+    max-width: none;
+    aspect-ratio: 1 / 0.92;
   }
 
   .rightSide img:nth-child(1) {
-    width: 755px;
-    max-width: 280px;
-    height: 180px;
+    top: 0;
+    left: 0;
+    width: 78%;
+    height: 58%;
   }
 
   .rightSide img:nth-child(2) {
-    width: 180px;
-    height: 120px;
+    bottom: 0;
+    right: 0;
+    width: 58%;
+    height: 46%;
+    border: 4px solid var(--BLACK-TONE);
+    border-radius: 12px;
+  }
+
+  .roundText {
+    width: 70%;
+  }
+
+  .roundText:nth-child(odd) {
+    width: 70%;
   }
 
   .connectCard {
-    top: 150px;
-    left: 140px;
-    width: 110px;
-    height: 75px;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 38%;
+    min-width: 0;
+    height: 36%;
+    min-height: 0;
+    padding: 0.5rem;
   }
 
   .connectCard h3 {
@@ -457,7 +509,7 @@
   }
 
   .connectCard p {
-    font-size: 0.6rem;
+    font-size: 0.62rem;
   }
 
   /* Maker card */
@@ -471,7 +523,11 @@
   }
 
   .creator .texts {
-    padding: 1.5rem 1.25rem 2rem;
+    padding: 1.5rem 0.8rem 3rem;
+  }
+
+  .creator .texts img {
+    transform: scale(1);
   }
 
   .creator .texts h2 {
