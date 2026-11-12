@@ -401,6 +401,7 @@ header h1 span {
   gap: 7rem;
   font-style: normal;
   line-height: 20px;
+  color: var(--PARA);
 }
 
 .section-para p:last-child {
@@ -705,7 +706,7 @@ header h1 span {
 
 .leftFourth div:last-child:hover {
   background-color: var(--PRIMARY-COLOR);
-  color: var(--BLACK-TONE);
+  color: black;
 }
 
 .rightSide {
@@ -718,6 +719,7 @@ header h1 span {
   position: absolute;
   object-fit: cover;
   border-radius: 8px;
+  box-shadow: 1px 3px 4px hsl(0, 0%, 0%, 0.05);
 }
 
 .rightSide img:nth-child(1) {
@@ -748,6 +750,8 @@ header h1 span {
   justify-content: center;
   flex-direction: column;
   gap: 0.2rem;
+  border: 1px solid var(--BORDER);
+  box-shadow: 1px 3px 4px hsl(0, 0%, 0%, 0.05);
 }
 
 .connectCard h3 {
@@ -804,14 +808,14 @@ header h1 span {
 }
 
 .creator .texts h2 {
-  color: var(--MAIN-HEAD2);
+  color: var(--MAIN-HEAD);
   font-size: 40px;
   font-weight: 400;
   margin-top: 4rem;
 }
 
 .creator .texts p {
-  color: var(--PARA2);
+  color: var(--PARA);
   font-size: calc(var(--F-PARA) + 2px);
 }
 
