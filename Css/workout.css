@@ -478,6 +478,7 @@ header p {
   color: var(--PARA);
   font-size: 0.9rem;
   position: relative;
+  text-transform: capitalize;
 }
 
 .select svg:nth-child(2) {
@@ -614,6 +615,7 @@ header p {
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
+  text-transform: capitalize;
 
   /* items slide in one by one */
   opacity: 0;
@@ -907,7 +909,6 @@ header p {
 }
 
 .second-row .start {
-  border: 1px solid var(--INACTIVE-LINKS);
   padding: 0.2rem 2rem;
   border-radius: 20px;
   display: flex;
@@ -940,7 +941,9 @@ header p {
 .thirdContainer {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 2.5rem;
   overflow: hidden;
+  justify-content: center;
 }

@@ -1,14 +1,176 @@
 const display = document.querySelector(".display");
 const options = document.querySelector(".options");
+const thirdContainer = document.querySelector(".thirdContainer");
 const selectLabel = document.querySelector(".select > div:first-child p");
 
+const navMonth = document.getElementById("navMonth");
+const NavDay = document.getElementById("NavDay");
+const time = document.querySelector(".time");
+
+const months = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
+let Exercise = [];
+const IMG_BASE =
+  "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 display.addEventListener("click", function () {
   openOption();
 });
 
+function timeSetting() {
+  let actualDate = new Date();
+  navMonth.textContent =
+    months[actualDate.getMonth()] + " " + actualDate.getDate();
+  time.textContent = actualDate.getHours() + ":" + actualDate.getMinutes();
+}
+
+timeSetting();
+
 function openOption() {
   options.classList.toggle("active");
   display.classList.toggle("active");
+}
+
+function randomMins() {
+  const workoutMins = [
+    "10",
+    "15",
+    "20",
+    "25",
+    "30",
+    "35",
+    "40",
+    "45",
+    "50",
+    "60",
+  ];
+  let timeIntake = workoutMins[Math.floor(Math.random() * workoutMins.length)];
+
+  return timeIntake;
+}
+
+function randomWorkouts() {
+  let arrayRandom = [];
+  for (let i = 0; i < 50; i++) {
+    let randomIndex = Math.floor(Math.random() * Exercise.length);
+    arrayRandom.push(Exercise[randomIndex]);
+  }
+  return arrayRandom;
+}
+
+function displayRandom() {
+  let itemRandom = randomWorkouts().map((a) => {
+    return `<div class="timeCards">
+          <img
+            src="${IMG_BASE + a.images[0]}"
+            alt="img"
+          />
+          <div class="timeBack"></div>
+          <div class="time-sections">
+            <div class="time-top">
+              <div><p>${a.mechanic}</p></div>
+              <div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                  <path
+                    d="M11.29 20.66c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.3-2.28-5.85-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41zM5.21 6.16C6 5.38 7 4.99 8.01 4.99s2.01.39 2.79 1.17l.5.5c.39.39 1.02.39 1.41 0l.5-.5c1.56-1.56 4.02-1.56 5.59 0 1.56 1.57 1.56 4.02 0 5.58l-6.79 6.79-6.79-6.79a3.91 3.91 0 0 1 0-5.58Z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+            <div class="time-down">
+              <div class="first-row">
+                <div>${a.primaryMuscles[0]}</div>
+                <div>${a.secondaryMuscles[0]}</div>
+              </div>
+              <div class="second-row">
+                <h4>${a.primaryMuscles[0]} Burn</h4>
+                <div class="last">
+                  <div class="cals">
+                    <div>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                        <path
+                          d="M21 13c0-4.88-4.12-9-9-9s-9 4.12-9 9 4.12 9 9 9 9-4.12 9-9m-9 7c-3.79 0-7-3.21-7-7s3.21-7 7-7 7 3.21 7 7-3.21 7-7 7"
+                        ></path>
+                        <path
+                          d="M13 12V8h-2v6h6v-2zm5.7-9.71-.71.71-.71.71 1.51 1.5 1.5 1.5L21 6l.71-.71-1.51-1.5zM3.71 6.71l1.49-1.5 1.5-1.5L5.99 3l-.71-.71-1.49 1.5-1.5 1.5L3 6z"
+                        ></path>
+                      </svg>
+                      <p>${randomMins()} min</p>
+                    </div>
+                    <div>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                        <path
+                          d="M17.55 7.17c-.29-.19-.65-.22-.97-.08-.31.14-.53.44-.58.78 0 .01-.08.57-.38 1.28-.06-.81-.27-1.69-.73-2.6-1.07-2.14-4.2-4.29-4.33-4.38a1 1 0 0 0-1.04-.04c-.33.18-.53.54-.52.92 0 .02.02 1.83-2.48 4.33C4.22 9.68 3 12.19 3 14.64 3 18.12 5.46 22 9 22c.38 0 .73-.21.89-.55s.13-.74-.09-1.05c-1.2-1.6-1.04-3.09-.55-4.21C9.95 19.75 12.09 22 15 22s6-1.96 6-7.5c0-4.98-3.31-7.24-3.45-7.33M15 20c-2.39 0-4-2.61-4-6.5 0-.39-.23-.75-.59-.91a1 1 0 0 0-.41-.09c-.24 0-.47.08-.66.25-1.28 1.12-2.99 3.64-2.3 6.49-1.23-1.02-2.05-2.9-2.05-4.59 0-1.9 1.02-3.93 2.94-5.85 1.59-1.59 2.36-2.99 2.73-4.03.91.76 1.99 1.78 2.44 2.69.72 1.43.71 2.87-.03 4.66-.16.39-.06.85.26 1.13s.78.33 1.15.12c1.65-.93 2.53-2.36 3-3.49.71.9 1.51 2.42 1.51 4.62 0 5.1-3.06 5.5-4 5.5Z"
+                        ></path>
+                      </svg>
+                      <p>${a.level}</p>
+                    </div>
+                  </div>
+                  <div class="start"><p>Start</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+  });
+
+  itemRandom = itemRandom.join("");
+  thirdContainer.innerHTML = itemRandom;
+}
+
+function category(index) {
+  /*   let newArrayCat = [...new Set(index.map((m) => m.category))]; */
+
+  let newArrayCat = [];
+  index.forEach((e) => {
+    let occurance = newArrayCat.some((s) => {
+      return s === e.primaryMuscles[0];
+    });
+
+    if (!occurance) {
+      newArrayCat.push(e.primaryMuscles[0]);
+    }
+  });
+
+  let itemCat = newArrayCat.map((n) => {
+    return `<p>${n}</p>`;
+  });
+
+  itemCat = itemCat.join("");
+  options.innerHTML += itemCat;
 }
 
 function closeOption() {
@@ -27,3 +189,13 @@ options.addEventListener("click", function (e) {
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".select")) closeOption();
 });
+
+async function loadExercises() {
+  const response = await fetch("/Data/Exercise.json");
+  Exercise = await response.json();
+  console.log(Exercise);
+  category(Exercise);
+  displayRandom();
+}
+
+loadExercises();

@@ -12,6 +12,10 @@ const average = document.querySelector(".average");
 const duration = document.querySelector(".duration");
 const statCard = document.querySelector(".stats-card");
 
+const navMonth = document.getElementById("navMonth");
+const NavDay = document.getElementById("NavDay");
+const time = document.querySelector(".time");
+
 const modeSelector = document.querySelector(".mode-selector");
 
 let count = 0;
@@ -27,7 +31,7 @@ const testimonials = [
   {
     id: 1,
     testimonial:
-      "I used to skip workouts because I never knew what to do when I got to the gym. The exercise library changed that. I pick a category, follow the moves, and I'm done in 40 minutes.",
+      "I used to skip workouts because I neverNavDayat to do when I got to the gym. The exercise library changed that. I pick a category, follow the moves, and I'm done in 40 minutes.",
     name: "Gaspard Carter",
     work: "Software Engineer",
     placeOfWorkout: "Commercial gym",
@@ -277,6 +281,22 @@ const testimonials = [
             </svg>`,
   },
 ];
+
+const months = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
 let counter = 0;
 
 let Exercise = [];
@@ -338,6 +358,15 @@ function reviewChange() {
         </div>`;
 }
 reviewChange();
+
+function timeSetting() {
+  let actualDate = new Date();
+  navMonth.textContent =
+    months[actualDate.getMonth()] + " " + actualDate.getDate();
+  time.textContent = actualDate.getHours() + ":" + actualDate.getMinutes();
+}
+
+timeSetting();
 
 function randomWords() {
   let motivations = [
