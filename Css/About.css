@@ -839,7 +839,8 @@ header h1 span {
   transform: rotate(-135deg);
   z-index: 5;
   pointer-events: none;
-  animation: popIn 0.8s ease-out;
+  animation: popIn 0.8s ease-out both;
+  /*   animation-timeline: view(100% 10%); */
 }
 
 @keyframes popIn {
