@@ -6,6 +6,19 @@ const selectLabel = document.querySelector(".select > div:first-child p");
 const navMonth = document.getElementById("navMonth");
 const NavDay = document.getElementById("NavDay");
 const time = document.querySelector(".time");
+const modeSelector = document.querySelector(".mode-selector");
+
+const searchBar = document.getElementById("input");
+const reload = document.querySelector(".reload");
+const loading = document.querySelector(".loading");
+let searchText = "";
+let seletCat = "All muscle groups";
+/* let state = null; */
+
+modeSelector.addEventListener("click", function () {
+  document.documentElement.classList.toggle("day-mode");
+  modeSelector.classList.toggle("active");
+});
 
 const months = [
   "JAN",
@@ -38,6 +51,23 @@ function timeSetting() {
 
 timeSetting();
 
+searchBar.addEventListener("input", function () {
+  searchText = searchBar.value.toLowerCase();
+
+  sortingWorkouts();
+});
+
+function sortingWorkouts() {
+  let visible = Exercise.filter((f) => {
+    let searching = f.name.toLowerCase().includes(searchText);
+    let catting =
+      seletCat === "All muscle groups" || f.primaryMuscles[0] === seletCat;
+    return searching && catting;
+  });
+
+  displayWorkouts(visible);
+}
+
 function openOption() {
   options.classList.toggle("active");
   display.classList.toggle("active");
@@ -63,15 +93,15 @@ function randomMins() {
 
 function randomWorkouts() {
   let arrayRandom = [];
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 52; i++) {
     let randomIndex = Math.floor(Math.random() * Exercise.length);
     arrayRandom.push(Exercise[randomIndex]);
   }
   return arrayRandom;
 }
 
-function displayRandom() {
-  let itemRandom = randomWorkouts().map((a) => {
+function displayWorkouts(list) {
+  let itemRandom = list.map((a) => {
     return `<div class="timeCards">
           <img
             src="${IMG_BASE + a.images[0]}"
@@ -80,7 +110,7 @@ function displayRandom() {
           <div class="timeBack"></div>
           <div class="time-sections">
             <div class="time-top">
-              <div><p>${a.mechanic}</p></div>
+              <div><p>${a.mechanic === "compound" ? "Gym" : "Home"}</p></div>
               <div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -99,10 +129,10 @@ function displayRandom() {
             <div class="time-down">
               <div class="first-row">
                 <div>${a.primaryMuscles[0]}</div>
-                <div>${a.secondaryMuscles[0]}</div>
+                <div>${a.secondaryMuscles[0] ?? "No secondary"}</div>
               </div>
               <div class="second-row">
-                <h4>${a.primaryMuscles[0]} Burn</h4>
+                <h4>${a.name}</h4>
                 <div class="last">
                   <div class="cals">
                     <div>
@@ -166,7 +196,7 @@ function category(index) {
   });
 
   let itemCat = newArrayCat.map((n) => {
-    return `<p>${n}</p>`;
+    return `<p value="${n}">${n}</p>`;
   });
 
   itemCat = itemCat.join("");
@@ -183,8 +213,16 @@ options.addEventListener("click", function (e) {
   if (!row) {
     return;
   }
+  seletCat = row.textContent.trim();
   selectLabel.textContent = row.textContent;
+  sortingWorkouts();
 });
+
+function location(index) {
+  let arrayLocation = [...new Set(index.map((e) => e.mechanic))];
+
+  console.log(arrayLocation);
+}
 
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".select")) closeOption();
@@ -195,7 +233,21 @@ async function loadExercises() {
   Exercise = await response.json();
   console.log(Exercise);
   category(Exercise);
-  displayRandom();
+  displayWorkouts(randomWorkouts());
+  location(Exercise);
 }
 
-loadExercises();
+reload.addEventListener("click", function () {
+  interval();
+});
+
+function interval() {
+  loading.classList.remove("active");
+
+  setTimeout(function () {
+    loading.classList.add("active");
+    loadExercises();
+  }, 2000);
+}
+
+interval();

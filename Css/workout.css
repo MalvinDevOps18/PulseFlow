@@ -342,7 +342,12 @@ header {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, #d9d9d9 2%, #3d3b3b, #010101 90%);
+  background: linear-gradient(
+    180deg,
+    #d9d9d9 2%,
+    #3d3b3b,
+    var(--BLACK-TONE) 90%
+  );
   opacity: 1;
   mix-blend-mode: multiply;
   top: 0;
@@ -446,7 +451,7 @@ header p {
 }
 
 .secondSection {
-  padding: 5rem var(--SECTION-PADD) 50rem;
+  padding: 5rem var(--SECTION-PADD) 8rem;
   background-color: var(--BLACK-TONE);
 }
 
@@ -524,6 +529,10 @@ header p {
 
 .reload:hover {
   transform: scale(1.03);
+}
+
+.reload:active {
+  transform: scale(0.95);
 }
 
 .reload:hover svg {
@@ -766,6 +775,12 @@ header p {
   align-items: center;
   justify-content: flex-start;
   gap: 1rem;
+  transition: 0.2s ease;
+}
+
+.loading.active {
+  transform: translateY(30px);
+  opacity: 0;
 }
 
 .load {
@@ -1004,7 +1019,6 @@ header p {
   transform: scale(1.04);
 }
 
-/* ---------- CARDS GRID: four per row, scrollable ---------- */
 .thirdContainer {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1014,9 +1028,20 @@ header p {
   overflow-x: hidden;
   overflow-y: auto;
   padding-right: 0.75rem;
-  /* same scrollbar look as the select dropdown */
   scrollbar-width: thin;
   scrollbar-color: var(--PRIMARY-COLOR) transparent;
+  animation: moveUp 2s ease;
+}
+
+@keyframes moveUp {
+  from {
+    transform: translateY(50px) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
 .thirdContainer::-webkit-scrollbar {
@@ -1054,4 +1079,145 @@ header p {
   .thirdContainer {
     grid-template-columns: 1fr;
   }
+}
+
+footer {
+  padding: 6rem var(--PADDING) 10rem;
+  background-color: var(--SEMI-DARK-BG);
+  position: relative;
+  overflow: hidden;
+}
+
+.footLogo h3 {
+  color: var(--MAIN-HEAD);
+  font-size: 1rem;
+}
+
+.footLogo h3 span {
+  font-weight: 200;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.footLogo p {
+  color: var(--PARA);
+  font-size: 13px;
+}
+
+.footLogo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footLogo .logo-section {
+  transform: scale(1.3);
+}
+
+.footIcons h3 {
+  font-size: 24px;
+  color: var(--MAIN-HEAD);
+  font-weight: 400;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+.footIcons .icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.footIcons .icons div {
+  border: 1px solid var(--BORDER);
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: scale(0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footIcons svg {
+  color: var(--MAIN-HEAD);
+  transform: scale(0.9);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.footIcons {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.icons div:hover {
+  transform: scale(0.9);
+  background-color: var(--PRIMARY2);
+}
+
+.icons div:hover svg {
+  color: var(--BLACK-TONE);
+  transform: scale(1);
+}
+
+.topFoot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 5rem;
+}
+
+.footLinks p {
+  color: var(--INACTIVE-LINKS);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footLinks p:hover {
+  opacity: 1;
+}
+
+.footLinks h5 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--PARA);
+}
+
+.footLinks {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4rem;
+  margin-left: 42rem;
+  margin-top: 2rem;
+}
+
+.footLinks div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footLinks div a {
+  text-decoration: none;
+}
+
+footer h1 {
+  position: absolute;
+  font-size: 300px;
+  left: -20px;
+  color: var(--PARA);
+  opacity: 0.1;
+  bottom: -80px;
 }
