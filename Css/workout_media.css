@@ -140,6 +140,23 @@
   }
 }
 
+@media (max-width: 520px) {
+  .thirdContainer {
+    gap: 1rem;
+    max-height: none; /* let the page scroll instead of a nested scroller */
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .timeCards {
+    aspect-ratio: 5 / 4; /* was 4 / 5: roughly 280px tall instead of 440px */
+  }
+
+  .timeBack {
+    height: 75%; /* the card is shorter now, so the dark overlay covers more of it */
+  }
+}
+
 @media (max-width: 480px) {
   :root {
     --PADDING: 1.2rem;

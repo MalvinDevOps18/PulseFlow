@@ -26,6 +26,11 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+:root.day-mode header h1,
+:root.day-mode header p {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
 :root {
   --PRIMARY-COLOR: #f0fb6b;
   --PRIMARY2: #e1eb61;
@@ -47,6 +52,14 @@ body::-webkit-scrollbar {
   --PADDING: 4rem;
   --SECTION-PADD: 6rem;
   --SECTION-HEAD: 54px;
+  --HEADER-GRADIENT: linear-gradient(
+    180deg,
+    #d9d9d9 2%,
+    #3d3b3b,
+    var(--BLACK-TONE) 90%
+  );
+  --SEARCH-BG: hsla(0, 1%, 16%, 0.445);
+  --DISPLAY: block;
 }
 
 /* DAY MODE */
@@ -63,6 +76,8 @@ body::-webkit-scrollbar {
   --BLACK-TONED-TEXT: #171717;
   --SEARCH-TEXT: #333333;
   --INACTIVE-LINKS: #777777;
+  --SEARCH-BG: rgba(255, 255, 255, 0.8);
+  --PARA2: #333333;
 
   --BLACK-TONE: #ffffff;
   --SEMI-DARK-BG: #f5f5f0;
@@ -74,6 +89,17 @@ body::-webkit-scrollbar {
 
   --BOX: rgba(255, 255, 255, 0.8);
   --TOGGLE-BG: #f0f0ed;
+  --HEADER-GRADIENT: linear-gradient(
+    180deg,
+    #c9c8c8 0%,
+    #6f6d6d 25%,
+    #666464 55%,
+    #8f8d8d 70%,
+    #c2c1c1 82%,
+    #ebebeb 92%,
+    var(--BLACK-TONE) 100%
+  );
+  --DISPLAY: none;
 }
 
 nav {
@@ -342,15 +368,11 @@ header {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    180deg,
-    #d9d9d9 2%,
-    #3d3b3b,
-    var(--BLACK-TONE) 90%
-  );
+  background: var(--HEADER-GRADIENT);
   opacity: 1;
   mix-blend-mode: multiply;
   top: 0;
+  display: var(--DISPLAY);
 }
 
 header h1 {
@@ -381,7 +403,7 @@ header p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: hsla(0, 1%, 16%, 0.445);
+  background-color: var(--SEARCH-BG);
   z-index: 10;
   height: 50px;
   padding: 0.25rem;
@@ -754,7 +776,6 @@ header p {
 }
 
 .loading {
-  border: 1px solid var(--BORDER);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   margin-top: 1rem;
@@ -775,7 +796,7 @@ header p {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 2px solid var(--BLACK-TONE);
+  border: 2px solid black;
   border-top: none;
   border-left: none;
   position: relative;
@@ -788,7 +809,7 @@ header p {
   content: "";
   width: 100%;
   height: 100%;
-  border: 2px solid var(--BLACK-TONE);
+  border: 2px solid black;
   border-top: none;
   border-left: none;
   border-radius: 50%;
@@ -842,7 +863,7 @@ header p {
 .timeBack {
   position: absolute;
   width: 100%;
-  height: 58%;
+  height: 20%;
   background: linear-gradient(180deg, #d9d9d9 2%, #3d3b3b, #010101e1 90%);
   opacity: 1;
   mix-blend-mode: multiply;
@@ -994,7 +1015,7 @@ header p {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--BLACK-TONE);
+  color: black;
   background-color: var(--PRIMARY2);
   font-size: clamp(13px, 4.2cqw, 17px);
   width: 100%;
@@ -1019,6 +1040,7 @@ header p {
   scrollbar-width: thin;
   scrollbar-color: var(--PRIMARY-COLOR) transparent;
   animation: moveUp 2s ease;
+  transform: translateY(-60px);
 }
 
 @keyframes moveUp {
@@ -1027,7 +1049,7 @@ header p {
     opacity: 0;
   }
   to {
-    transform: translateY(0) scale(1);
+    transform: translateY(-20px) scale(1);
     opacity: 1;
   }
 }

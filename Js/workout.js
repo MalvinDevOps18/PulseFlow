@@ -264,10 +264,11 @@ reload.addEventListener("click", function () {
 
 function interval() {
   loading.classList.remove("active");
+  thirdContainer.innerHTML = "";
 
-  setTimeout(function () {
-    loading.classList.add("active");
-    loadExercises();
+  setTimeout(async function () {
+    await loadExercises(); // wait until the new cards are rendered
+    loading.classList.add("active"); // then hide the banner
   }, 2000);
 }
 
