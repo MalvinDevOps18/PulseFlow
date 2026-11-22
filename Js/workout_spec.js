@@ -1,20 +1,27 @@
 let params = new URLSearchParams(window.location.search);
 const IMG_BASE =
   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
-let Exercise;
+let Exercise = [];
+let minute = 20;
+let kcalLost = 60;
 
 const display = document.querySelector(".display");
+
+const launch = document.querySelector(".launch");
+const launchBox = document.querySelector(".launch-box");
 
 function main() {
   let newId = params.get("id");
   let newItem = Exercise.find((f) => f.id === newId);
+  console.log(newItem);
   return newItem;
 }
 
 function displayOutput() {
-  const ex = main();
+  let ex = main();
   const secondary = ex.secondaryMuscles?.[0];
   const equipment = ex.equipment;
+  const force = ex.force;
   const steps = ex.instructions ?? [];
   let circle = "";
   steps.forEach((step, index) => {
@@ -58,7 +65,7 @@ function displayOutput() {
             </div>
             <div class="eachSpec">
               <span>Force</span>
-              <h4>${ex.force}</h4>
+             ${force ? `<h4>${force}</h4>` : `<h4>No force</h4>`}
             </div>
             <div class="eachSpec">
               <span>Type</span>
@@ -83,7 +90,7 @@ function displayOutput() {
               </svg>
               <p>Add to Routine</p>
             </div>
-            <div>
+            <div class="start">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -127,29 +134,182 @@ function displayOutput() {
 
 display.addEventListener("click", function (e) {
   const thumb = e.target.closest(".thumb");
-  if (!thumb) {
-    return;
+  const start = e.target.closest(".start");
+
+  // clicked a thumbnail: switch the big image
+  if (thumb) {
+    const smallImage = thumb.querySelector("img");
+    display.querySelector(".currentIMG").src = smallImage.src;
+
+    const allThumbs = display.querySelectorAll(".thumb");
+    allThumbs.forEach((t) => t.classList.remove("active"));
+    thumb.classList.add("active");
   }
-  const smallImage = thumb.querySelector("img");
-  console.log(smallImage);
 
-  let currentIMG = display.querySelector(".currentIMG");
-  currentIMG.src = smallImage.src;
-
-  const switchImg = display.querySelectorAll(".thumb");
-  switchImg.forEach((s) => {
-    s.classList.remove("active");
-  });
-  thumb.classList.add("active");
+  // clicked Start workout: open the launch box
+  if (start) {
+    launch.classList.add("active");
+  }
 });
+
+launchBox.addEventListener("click", function (e) {
+  let cancel = e.target.closest(".cancel");
+  let add = e.target.closest(".add");
+  let minus = e.target.closest(".minus");
+  const timeText = launchBox.querySelector(".launch-time h2");
+  const kcalText = launchBox.querySelector(".launch-kcals h4");
+  if (cancel) {
+    launch.classList.remove("active");
+  }
+  if (add) {
+    minute += 5;
+    kcalLost += 15;
+    timeText.textContent = minute;
+    kcalText.textContent = kcalLost;
+  }
+  if (minus) {
+    if (minute > 5) {
+      minute -= 5;
+    } else if (minute > 1) {
+      minute -= 1;
+    }
+    timeText.textContent = minute;
+
+    if (kcalLost > 25) {
+      kcalLost -= 15;
+    } else if (kcalLost > 15) {
+      kcalLost -= 5;
+    }
+    kcalText.textContent = kcalLost;
+  }
+});
+
+function launching() {
+  let ex = main();
+  launchBox.innerHTML = `<div class="launch-top">
+          <div class="launch-logo">
+            <figure>
+              <img src="/Images/dumbbell.svg" alt="icon" />
+            </figure>
+            <div>
+              <small>${ex.mechanic === "compound" ? "Gym" : "Home"}</small>
+              <h3>${ex.name}</h3>
+            </div>
+          </div>
+          <div class="cancel">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path d="M3 13h8v8h2v-8h8v-2h-8V3h-2v8H3z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="launch-parts">
+          <div>${ex.primaryMuscles[0]}</div>
+          <div>${ex.secondaryMuscles[0] ?? "No secondary"}</div>
+        </div>
+
+        <div class="launch-timer">
+          <div class="launch-time-top">
+            <figure class="minus">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-minus preview-icon"
+              >
+                <path d="M5 12h14" />
+              </svg>
+            </figure>
+            <div class="launch-time">
+              <h2>${minute}</h2>
+              <small>min</small>
+            </div>
+            <figure class="add">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                <path d="M3 13h8v8h2v-8h8v-2h-8V3h-2v8H3z"></path>
+              </svg>
+            </figure>
+          </div>
+          <div class="launch-kcals">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="M17.55 7.17c-.29-.19-.65-.22-.97-.08-.31.14-.53.44-.58.78 0 .01-.08.57-.38 1.28-.06-.81-.27-1.69-.73-2.6-1.07-2.14-4.2-4.29-4.33-4.38a1 1 0 0 0-1.04-.04c-.33.18-.53.54-.52.92 0 .02.02 1.83-2.48 4.33C4.22 9.68 3 12.19 3 14.64 3 18.12 5.46 22 9 22c.38 0 .73-.21.89-.55s.13-.74-.09-1.05c-1.2-1.6-1.04-3.09-.55-4.21C9.95 19.75 12.09 22 15 22s6-1.96 6-7.5c0-4.98-3.31-7.24-3.45-7.33M15 20c-2.39 0-4-2.61-4-6.5 0-.39-.23-.75-.59-.91a1 1 0 0 0-.41-.09c-.24 0-.47.08-.66.25-1.28 1.12-2.99 3.64-2.3 6.49-1.23-1.02-2.05-2.9-2.05-4.59 0-1.9 1.02-3.93 2.94-5.85 1.59-1.59 2.36-2.99 2.73-4.03.91.76 1.99 1.78 2.44 2.69.72 1.43.71 2.87-.03 4.66-.16.39-.06.85.26 1.13s.78.33 1.15.12c1.65-.93 2.53-2.36 3-3.49.71.9 1.51 2.42 1.51 4.62 0 5.1-3.06 5.5-4 5.5Z"
+              ></path>
+            </svg>
+            <div>
+              <p>~</p>
+              <h4>${kcalLost}</h4>
+              <p>kcal burnt</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-buttons">
+          <div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path d="M3 13h8v8h2v-8h8v-2h-8V3h-2v8H3z"></path>
+            </svg>
+            <h3>Routine</h3>
+          </div>
+          <div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="M6.51 18.87c.15.09.32.13.49.13s.36-.05.51-.14l10-6c.3-.18.49-.51.49-.86s-.18-.68-.49-.86l-10-6a.99.99 0 0 0-1.01-.01c-.31.18-.51.51-.51.87v12c0 .36.19.69.51.87Z"
+              ></path>
+            </svg>
+            <h3>Start</h3>
+          </div>
+        </div>`;
+}
 
 display.addEventListener("click", function (e) {});
 
 async function loadExercises() {
   let Response = await fetch("/Data/Exercise.json");
   Exercise = await Response.json();
-  console.log(Exercise);
   displayOutput();
+  launching();
 }
 
 loadExercises();
