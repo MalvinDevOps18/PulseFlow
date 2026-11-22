@@ -19,7 +19,7 @@ const reload = document.querySelector(".reload");
 const loading = document.querySelector(".loading");
 let searchText = "";
 let seletCat = "All muscle groups";
-let currentSelect = [];
+let currentSelect;
 
 modeSelector.addEventListener("click", function () {
   document.documentElement.classList.toggle("day-mode");
@@ -115,6 +115,25 @@ function randomMins() {
   return timeIntake;
 }
 
+function randomKcals() {
+  const workoutKcals = [
+    "80",
+    "20",
+    "60",
+    "24",
+    "40",
+    "100",
+    "30",
+    "30",
+    "50",
+    "120",
+  ];
+  let kcalIntake =
+    workoutKcals[Math.floor(Math.random() * workoutKcals.length)];
+
+  return kcalIntake;
+}
+
 function randomWorkouts() {
   let arrayRandom = [];
   for (let i = 0; i < 52; i++) {
@@ -206,6 +225,19 @@ function displayWorkouts(list) {
 }
 
 thirdContainer.addEventListener("click", function (e) {
+  let timeCards = e.target.closest(".timeCards");
+  if (!timeCards) {
+    return;
+  }
+  currentSelect = Exercise.find((f) => f.id === timeCards.dataset.id);
+  openPage();
+});
+
+function openPage() {
+  window.location.href = `workout_spec.html?id=${currentSelect.id}`;
+}
+
+/* thirdContainer.addEventListener("click", function (e) {
   let start = e.target.closest(".start");
   if (!start) {
     return;
@@ -222,9 +254,9 @@ thirdContainer.addEventListener("click", function (e) {
   ];
   console.log(currentSelect);
   launching();
-});
+}); */
 
-function launching() {
+/* function launching() {
   const ex = currentSelect[0];
   launchBox.innerHTML = `<div class="launch-top">
           <div class="launch-logo">
@@ -257,7 +289,7 @@ function launching() {
 
         <div class="launch-timer">
           <div class="launch-time-top">
-            <figure>
+            <figure class="minus">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -277,7 +309,7 @@ function launching() {
               <h2>${Number(ex.randomTime)}</h2>
               <small>min</small>
             </div>
-            <figure>
+            <figure class="add">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -305,7 +337,7 @@ function launching() {
             </svg>
             <div>
               <p>~</p>
-              <h4>120</h4>
+              <h4>${randomKcals()}</h4>
               <p>kcal burnt</p>
             </div>
           </div>
@@ -341,16 +373,19 @@ function launching() {
             <h3>Start</h3>
           </div>
         </div>`;
-}
+} */
 
-launchBox.addEventListener("click", function (e) {
+/* launchBox.addEventListener("click", function (e) {
   let cancel = e.target.closest(".cancel");
-  if (!cancel) {
-    return;
+  let add = e.target.closest(".add");
+  let minus = e.target.closest(".minus");
+  let h2 = e.target.closest("h2");
+  if (cancel) {
+    launch.classList.remove("active");
+  } else if (add) {
+  } else {
   }
-
-  launch.classList.remove("active");
-});
+}); */
 
 function category(index) {
   /*   let newArrayCat = [...new Set(index.map((m) => m.category))]; */
