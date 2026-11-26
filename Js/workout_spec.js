@@ -136,7 +136,6 @@ display.addEventListener("click", function (e) {
   const thumb = e.target.closest(".thumb");
   const start = e.target.closest(".start");
 
-  // clicked a thumbnail: switch the big image
   if (thumb) {
     const smallImage = thumb.querySelector("img");
     display.querySelector(".currentIMG").src = smallImage.src;
@@ -146,7 +145,6 @@ display.addEventListener("click", function (e) {
     thumb.classList.add("active");
   }
 
-  // clicked Start workout: open the launch box
   if (start) {
     launch.classList.add("active");
   }
@@ -158,6 +156,10 @@ launchBox.addEventListener("click", function (e) {
   let minus = e.target.closest(".minus");
   const timeText = launchBox.querySelector(".launch-time h2");
   const kcalText = launchBox.querySelector(".launch-kcals h4");
+  const Starting = e.target.closest(".Starting");
+  if (Starting) {
+    sending();
+  }
   if (cancel) {
     launch.classList.remove("active");
   }
@@ -285,7 +287,7 @@ function launching() {
             </svg>
             <h3>Routine</h3>
           </div>
-          <div>
+          <div class="Starting">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -301,6 +303,10 @@ function launching() {
             <h3>Start</h3>
           </div>
         </div>`;
+}
+
+function sending() {
+  window.location.href = `Timer.html?id=${main().id}`;
 }
 
 display.addEventListener("click", function (e) {});
