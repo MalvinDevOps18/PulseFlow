@@ -1,3 +1,59 @@
+const modeSelector = document.querySelector(".mode-selector");
+const menuDrop = document.querySelector(".menu-drop");
+const dropBack = document.querySelector(".dropBack");
+const navDrop = document.querySelector(".nav-drop");
+
+const navMonth = document.getElementById("navMonth");
+const NavDay = document.getElementById("NavDay");
+const time = document.querySelector(".time");
+
+const months = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
+function closeMenu() {
+  navDrop.classList.remove("active");
+  dropBack.classList.remove("active");
+}
+
+modeSelector.addEventListener("click", function () {
+  document.documentElement.classList.toggle("day-mode");
+  modeSelector.classList.toggle("active");
+});
+
+menuDrop.addEventListener("click", function () {
+  navDrop.classList.toggle("active");
+  dropBack.classList.toggle("active");
+});
+
+dropBack.addEventListener("click", closeMenu);
+
+window.addEventListener("resize", function () {
+  if (getComputedStyle(menuDrop).display === "none") {
+    closeMenu();
+  }
+});
+
+function timeSetting() {
+  let actualDate = new Date();
+  navMonth.textContent =
+    months[actualDate.getMonth()] + " " + actualDate.getDate();
+  time.textContent = actualDate.getHours() + ":" + actualDate.getMinutes();
+}
+
+timeSetting();
+
 let params = new URLSearchParams(window.location.search);
 const IMG_BASE =
   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
@@ -132,6 +188,10 @@ function displayOutput() {
   }
 }
 
+function closing() {
+  launch.classList.remove("active");
+}
+
 display.addEventListener("click", function (e) {
   const thumb = e.target.closest(".thumb");
   const start = e.target.closest(".start");
@@ -159,6 +219,7 @@ launchBox.addEventListener("click", function (e) {
   const Starting = e.target.closest(".Starting");
   if (Starting) {
     sending();
+    closing();
   }
   if (cancel) {
     launch.classList.remove("active");
@@ -306,7 +367,7 @@ function launching() {
 }
 
 function sending() {
-  window.location.href = `Timer.html?id=${main().id}`;
+  window.location.href = `Timer.html?id=${main().id}&time=${minute}&kcal=${kcalLost}`;
 }
 
 display.addEventListener("click", function (e) {});

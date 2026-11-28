@@ -1074,3 +1074,411 @@ footer h1 {
 .launch-buttons div:last-child:hover::after {
   transform: translate(-50%, -50%) scale(1);
 }
+
+/* =========================================================
+   PulseFlow – workout_spec responsive styles (media queries only)
+
+   Link this file AFTER workout_spec.css:
+   <link rel="stylesheet" href="/Css/workout_spec.css" />
+   <link rel="stylesheet" href="/Css/workout_spec_media.css" />
+
+   Desktop-first. Blocks run from large to small and are
+   cumulative: a small screen also gets every larger block,
+   so each block only overrides what actually changes.
+
+   Breakpoints: 1200px · 992px · 768px · 480px
+
+   The nav and footer blocks are identical to media.css so every
+   page behaves the same. Everything else is specific to this page:
+   main > .display (main-left / main-right) and the .launch popup.
+   ========================================================= */
+
+/* Grid children are allowed to shrink below their content width, so a
+   long exercise name or a wide thumbnail can never push the page sideways */
+.main-left,
+.main-right {
+  min-width: 0;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------
+   ≤ 1200px  (small laptops)
+   --------------------------------------------------------- */
+@media (max-width: 1200px) {
+  :root {
+    --PADDING: 2.5rem;
+    --SECTION-PADD: 3rem;
+    --SECTION-HEAD: 48px;
+  }
+
+  nav .nav-links {
+    gap: 1.6rem;
+  }
+
+  main {
+    padding: 7rem var(--SECTION-PADD) 5rem;
+  }
+  .display {
+    gap: 3rem;
+  }
+
+  .main-left {
+    height: auto;
+    gap: 3rem; /* leaves room for the Start / Finish labels above the thumbs */
+  }
+  .main-left img {
+    height: 400px;
+  }
+
+  /* thumbnails share the row instead of having a fixed 240px width */
+  .thumbs {
+    gap: 1rem;
+    padding: 0;
+  }
+  .thumb {
+    flex: 1;
+    min-width: 0;
+  }
+  .main-left .thumb img {
+    width: 100%;
+    height: 120px;
+  }
+
+  .main-right {
+    height: auto;
+    gap: 1.75rem;
+  }
+  .main-right h1 {
+    font-size: 44px;
+    line-height: 1.25;
+  }
+  .muscle-parts div {
+    padding: 0.4rem 1.4rem;
+  }
+  .buttons div {
+    padding: 0.7rem 1.2rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 5rem var(--PADDING) 9rem;
+  }
+  footer h1 {
+    font-size: 18vw;
+    bottom: -0.27em;
+  }
+  .topFoot {
+    margin: 0 1rem;
+  }
+  .footLinks {
+    margin-left: 24rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 992px  (tablets, landscape)
+   --------------------------------------------------------- */
+@media (max-width: 992px) {
+  :root {
+    --PADDING: 2rem;
+    --SECTION-PADD: 2.5rem;
+    --SECTION-HEAD: 42px;
+  }
+
+  nav .nav-links {
+    gap: 1.2rem;
+  }
+
+  /* Main – the right column gets too narrow for the specs row and the
+     buttons, so the page stacks: image + thumbnails, then the details */
+  main {
+    padding: 6.5rem var(--SECTION-PADD) 4rem;
+  }
+  .display {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .main-left img {
+    height: 420px;
+  }
+  .main-left .thumb img {
+    height: 130px;
+  }
+  .main-right {
+    gap: 2rem;
+  }
+  .main-right h1 {
+    font-size: 40px;
+  }
+
+  /* Footer */
+  .footLinks {
+    margin-left: 0;
+    margin-top: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 768px  (tablets, portrait)
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --PADDING: 1.25rem;
+    --SECTION-PADD: 1.5rem;
+    --SECTION-HEAD: 34px;
+  }
+
+  nav {
+    margin: 0.75rem var(--PADDING);
+  }
+  nav .nav-links {
+    gap: 1rem;
+  }
+  .date-time .data {
+    display: none;
+  }
+
+  /* Main */
+  main {
+    padding: 6rem var(--SECTION-PADD) 3.5rem;
+  }
+  .display {
+    gap: 2.5rem;
+  }
+  .main-left {
+    gap: 2.5rem;
+  }
+  .main-left img {
+    height: 340px;
+  }
+  .main-left .thumb img {
+    height: 110px;
+  }
+  .thumb::before {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .main-right {
+    gap: 1.5rem;
+  }
+  .main-right h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  .second {
+    gap: 1.1rem;
+  }
+  .para p {
+    line-height: 1.6;
+  }
+  .specs {
+    margin-bottom: 0;
+  }
+  .muscle-parts {
+    flex-wrap: wrap;
+  }
+
+  /* both buttons share the full row */
+  .buttons {
+    width: 100%;
+  }
+  .buttons div {
+    flex: 1;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem var(--PADDING) 7rem;
+  }
+  .topFoot {
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+  }
+  .footLinks {
+    margin: 2.5rem 0 0;
+    gap: 3rem;
+  }
+  .footLogo .logo-section {
+    transform-origin: left center;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 480px  (phones)
+   --------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --PADDING: 1.2rem;
+    --SECTION-PADD: 1.4rem;
+    --SECTION-HEAD: 28px;
+  }
+
+  /* Not enough room for the links or the date/time next to the logo.
+     The links move into the .nav-drop menu, opened by .menu-drop */
+  nav {
+    padding-left: 1rem;
+  }
+  .nav-links,
+  .data {
+    display: none;
+  }
+
+  .menu-drop {
+    display: flex;
+  }
+
+  /* Main */
+  main {
+    padding: 5.5rem var(--SECTION-PADD) 3rem;
+  }
+  .display {
+    gap: 2rem;
+  }
+  .main-left {
+    gap: 2.25rem;
+  }
+  .main-left img {
+    height: 240px;
+  }
+  .thumbs {
+    gap: 0.75rem;
+  }
+  .main-left .thumb img {
+    height: 90px;
+    border-radius: 6px;
+  }
+  .thumb::before {
+    left: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.4rem;
+  }
+
+  .main-right {
+    gap: 1.7rem;
+  }
+  .main-right small {
+    font-size: 0.65rem;
+  }
+  .main-right h1 {
+    font-size: 27px;
+  }
+
+  /* the four step circles + label wrap instead of overflowing on 320px screens */
+  .instructions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .eachInstruction {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .instructions h5 {
+    font-size: 11px;
+    padding-left: 0.6rem;
+  }
+  .instructions h5::before {
+    height: 32px;
+  }
+  .para p {
+    font-size: 0.9rem;
+  }
+
+  .eachSpec {
+    padding: 0.6rem 0 0.9rem 0.5rem;
+  }
+  .eachSpec span {
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+  }
+  .eachSpec h4 {
+    font-size: 0.95rem;
+  }
+
+  .muscle-parts {
+    gap: 0.5rem;
+  }
+  .muscle-parts div {
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  /* side by side when they fit, stacked on the narrowest phones */
+  .buttons {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .buttons div {
+    flex: 1 1 140px;
+    padding: 0.7rem 1rem;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Launch popup */
+  .launch-box {
+    padding: 1.25rem;
+  }
+  .launch-time h2 {
+    font-size: 2.5rem;
+  }
+  .launch-time-top {
+    gap: 1.25rem;
+  }
+  .launch-buttons {
+    gap: 0.6rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem var(--PADDING) 4rem;
+  }
+  .footLinks {
+    gap: 2rem;
+  }
+
+  footer h1 {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4.5rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Short screens (phones in landscape) – the launch popup is
+   taller than the screen, so let the overlay scroll instead
+   of clipping the top and bottom of the box
+   --------------------------------------------------------- */
+@media (max-height: 520px) {
+  .launch {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 0;
+  }
+  .launch-box {
+    margin: auto;
+  }
+}
+
+/* ---------------------------------------------------------
+   Accessibility – respect "reduce motion" system setting
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .launch-box {
+    animation: none;
+  }
+  .cancel,
+  .cancel svg,
+  .buttons div,
+  .launch-buttons div,
+  .thumb img {
+    transition: none;
+  }
+}

@@ -13,141 +13,81 @@
     <link rel="stylesheet" href="/Css/Timer.css" />
   </head>
   <body>
-    <nav>
-      <div class="logo-section">
-        <div class="logo"></div>
-        <h3>Pulse<span>Flow</span></h3>
-      </div>
-
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="About.html">About Us</a>
-        <a href="Workout.html">Workouts</a>
-        <a href="">My Routine</a>
-      </div>
-      <div class="date-time">
-        <div class="mode-selector">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-            <path
-              d="M12.2 22c4.53 0 8.45-2.91 9.76-7.24a1.002 1.002 0 0 0-1.25-1.25c-.78.23-1.58.35-2.38.35-4.52 0-8.2-3.68-8.2-8.2 0-.8.12-1.6.35-2.38.11-.35.01-.74-.25-1s-.64-.36-1-.25A10.17 10.17 0 0 0 2 11.8C2 17.42 6.57 22 12.2 22M8.18 4.65c-.03.34-.05.68-.05 1.02 0 5.62 4.57 10.2 10.2 10.2.34 0 .68-.02 1.02-.05C17.93 18.38 15.23 20 12.2 20 7.68 20 4 16.32 4 11.8a8.15 8.15 0 0 1 4.18-7.15"
-            ></path>
-          </svg>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-            <path
-              d="M12 6.99a5.01 5.01 0 1 0 0 10.02 5.01 5.01 0 1 0 0-10.02M13 19h-2v3h2zm0-17h-2v3h2zM2 11h3v2H2zm17 0h3v2h-3zM4.22 18.36l.71.71.71.71 1.06-1.06 1.06-1.06-.71-.71-.71-.71-1.06 1.06zM19.78 5.64l-.71-.71-.71-.71-1.06 1.06-1.06 1.06.71.71.71.71 1.06-1.06zm-12.02.7L6.7 5.28 5.64 4.22l-.71.71-.71.71L5.28 6.7l1.06 1.06.71-.71zm8.48 11.32 1.06 1.06 1.06 1.06.71-.71.71-.71-1.06-1.06-1.06-1.06-.71.71z"
-            ></path>
-          </svg>
+    <div class="display">
+      <aside>
+        <div class="backgroundImage">
+          <img src="/Images/pexels-sarazhizmailov-11183203.jpg" alt="image" />
         </div>
-        <div class="menu-drop">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-            <path
-              d="M3 5h11v2H3zm0 6h18v2H3zm0 6h18v2H3zM19 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6"
-            ></path>
-          </svg>
+        <div class="back"></div>
+        <div class="instructions">
+          <h3>instructions</h3>
+          <p>
+            An intermediate strength move that mostly works your a, with your
+            calves, glutes and hamstrings helping out. You'll need a barbell.
+          </p>
         </div>
-
-        <div class="data">
-          <div class="day" id="navMonth">oct <span id="NavDay">30</span></div>
-          <div class="time">10:30</div>
-        </div>
-      </div>
-    </nav>
-
-    <section class="nav-drop">
-      <a href="index.html">Home</a>
-      <a href="About.html">About Us</a>
-      <a href="Workout.html">Workouts</a>
-      <a href="">My Routine</a>
-    </section>
-
-    <div class="dropBack"></div>
-
-    <aside></aside>
-
-    <main>
-      <div class="header">
-        <h2>Push-Ups</h2>
-        <div class="para">
-          <p>Keep your body straight.</p>
-        </div>
-      </div>
-
-      <div class="timerCircle">
-        <div class="timerContents">
-          <small>home</small>
-          <h1>00:00</h1>
-          <p><span>seconds</span> left</p>
-        </div>
-      </div>
-
-      <div class="buttons">
-        <div class="intervals">
-          <div>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-              <path
-                d="M88 256L232 256C241.7 256 250.5 250.2 254.2 241.2C257.9 232.2 255.9 221.9 249 215L202.3 168.3C277.6 109.7 386.6 115 455.8 184.2C530.8 259.2 530.8 380.7 455.8 455.7C380.8 530.7 259.3 530.7 184.3 455.7C174.1 445.5 165.3 434.4 157.9 422.7C148.4 407.8 128.6 403.4 113.7 412.9C98.8 422.4 94.4 442.2 103.9 457.1C113.7 472.7 125.4 487.5 139 501C239 601 401 601 501 501C601 401 601 239 501 139C406.8 44.7 257.3 39.3 156.7 122.8L105 71C98.1 64.2 87.8 62.1 78.8 65.8C69.8 69.5 64 78.3 64 88L64 232C64 245.3 74.7 256 88 256z"
-              />
-            </svg>
+      </aside>
+      <main>
+        <div class="header">
+          <h2>Push-Ups</h2>
+          <div class="para">
+            <p>Keep your body straight.</p>
           </div>
-          <p>Reset</p>
         </div>
-        <div class="resume">
-          <div>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-              <path
-                d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z"
-              />
-            </svg>
+        <div class="timerCircle">
+          <div class="timerContents">
+            <small>home</small>
+            <h1>00:00</h1>
+            <p><span>seconds</span> left</p>
           </div>
-          <p>Pause</p>
         </div>
-        <div class="intervals">
-          <div>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-              <path
-                d="M160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96z"
-              />
-            </svg>
+        <div class="buttons">
+          <div class="intervals">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M88 256L232 256C241.7 256 250.5 250.2 254.2 241.2C257.9 232.2 255.9 221.9 249 215L202.3 168.3C277.6 109.7 386.6 115 455.8 184.2C530.8 259.2 530.8 380.7 455.8 455.7C380.8 530.7 259.3 530.7 184.3 455.7C174.1 445.5 165.3 434.4 157.9 422.7C148.4 407.8 128.6 403.4 113.7 412.9C98.8 422.4 94.4 442.2 103.9 457.1C113.7 472.7 125.4 487.5 139 501C239 601 401 601 501 501C601 401 601 239 501 139C406.8 44.7 257.3 39.3 156.7 122.8L105 71C98.1 64.2 87.8 62.1 78.8 65.8C69.8 69.5 64 78.3 64 88L64 232C64 245.3 74.7 256 88 256z"
+                />
+              </svg>
+            </div>
+            <p>Reset</p>
           </div>
-          <p>Stop</p>
+          <div class="resume">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <path
+                  d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z"
+                />
+              </svg>
+            </div>
+            <p>Pause</p>
+          </div>
+          <div class="intervals">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path
+                  d="M160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96z"
+                />
+              </svg>
+            </div>
+            <p>Stop</p>
+          </div>
         </div>
-      </div>
-
-      <div class="workout-progress">
-        <div class="dashes">
-          <span class="dash done"></span>
-          <span class="dash done"></span>
-          <span class="dash done"></span>
-          <span class="dash half"></span>
-          <span class="dash"></span>
-          <span class="dash"></span>
+        <div class="workout-progress">
+          <div class="dashes">
+            <span class="dash done"></span>
+            <span class="dash done"></span>
+            <span class="dash done"></span>
+            <span class="dash half"></span>
+            <span class="dash"></span>
+            <span class="dash"></span>
+          </div>
+          <p>50 mins left for this workout</p>
         </div>
-        <p>50 mins left for this workout</p>
-      </div>
-    </main>
+      </main>
+    </div>
     <script type="module" src="/Js/Timer.js"></script>
   </body>
 </html>

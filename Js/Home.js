@@ -568,7 +568,7 @@ function specIndex(index) {
 
 function mapping() {
   let itemMap = randomId().map((r) => {
-    return ` <div class="timeCards">
+    return ` <div class="timeCards" data-id="${r.id}">
           <img
             src="${IMG_BASE + r.images[0]}"
             alt="img"
@@ -644,6 +644,20 @@ function mapping() {
   });
   itemMap = itemMap.join("");
   thirdContainer.innerHTML = itemMap;
+}
+let id;
+
+thirdContainer.addEventListener("click", function (e) {
+  let card = e.target.closest(".timeCards");
+  id = card.dataset.id;
+  if (!card) {
+    return;
+  }
+  sending();
+});
+
+function sending() {
+  window.location.href = `workout_spec.html?id=${id}`;
 }
 
 const thirdButtons = document.querySelector(

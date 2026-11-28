@@ -26,6 +26,11 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+/* links to Workout.html wrap buttons, so they must not get the default underline */
+a[href="Workout.html"] {
+  text-decoration: none;
+}
+
 :root {
   --PRIMARY-COLOR: #f0fb6b;
   --PRIMARY2: #e1eb61;
@@ -445,6 +450,11 @@ header h1:nth-child(2) {
   color: var(--PARA);
 }
 
+.head-search a {
+  height: 100%;
+  color: var(--BLACK-TONED-TEXT);
+}
+
 .head-search .button {
   background-color: var(--PRIMARY-COLOR);
   height: 100%;
@@ -709,6 +719,7 @@ header h1:nth-child(2) {
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
+  transition: all 0.3s ease;
 }
 
 .cards img {
@@ -820,6 +831,10 @@ header h1:nth-child(2) {
 
 .container:hover .group {
   animation-play-state: paused;
+}
+
+.cards:hover {
+  transform: translateY(-10px) scale(0.9);
 }
 
 .progression-line {
@@ -1083,8 +1098,13 @@ header h1:nth-child(2) {
   overflow: hidden;
   border-radius: 30px;
   position: relative;
-  /*  transform: scale(0.9); */
+  transform: scale(0.95);
   flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.timeCards:hover {
+  transform: translateY(-10px) scale(0.95);
 }
 
 .timeCards img {
