@@ -325,3 +325,468 @@ nav .mode-selector,
   opacity: 0.7;
   pointer-events: auto; /* add this, so clicking the backdrop can still close the menu */
 }
+
+/* MAIN */
+main {
+  padding: 7rem var(--SECTION-PADD) 5rem;
+  background-color: var(--DATE-BG);
+}
+
+main .header small {
+  text-transform: capitalize;
+  color: var(--PRIMARY-COLOR);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+main .header h1 {
+  color: var(--MAIN-HEAD);
+  text-transform: uppercase;
+  font-size: 67px;
+  padding-bottom: 2rem;
+}
+
+.header h1 span {
+  position: relative;
+  z-index: 10;
+}
+
+.header h1 span::before {
+  position: absolute;
+  content: "";
+  background-color: var(--PRIMARY-COLOR);
+  width: 105%;
+  height: 50px;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+main .header p {
+  color: var(--PARA2);
+  font-size: 14px;
+}
+
+main .header {
+  border-bottom: 2px solid var(--PARA);
+  padding-bottom: 4rem;
+}
+
+main .buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+}
+
+main .buttons div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--BORDER);
+  width: fit-content;
+  padding: 0.5rem 2.3rem;
+  border-radius: 5px;
+  color: var(--PARA2);
+  font-size: 14px;
+}
+
+.buttons .active {
+  background-color: var(--PRIMARY-COLOR);
+  color: black;
+}
+
+.searchArea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  font-size: 14px;
+  color: var(--PARA2);
+  position: relative;
+}
+
+.search::before {
+  position: absolute;
+  content: "";
+  background-color: var(--PARA2);
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 110%;
+  opacity: 0.8;
+}
+
+.search input {
+  background-color: transparent;
+  outline: none;
+  border: none;
+  color: var(--PARA2);
+}
+
+/* DISPLAY */
+.display {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1100px) {
+  .display {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --SECTION-PADD: 2rem;
+  }
+
+  .display {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --SECTION-PADD: 1.2rem;
+  }
+
+  .display {
+    grid-template-columns: 1fr;
+  }
+
+  .workout {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* WORKOUT CARD */
+.workout {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 315 / 414;
+  border-radius: 32px;
+  overflow: hidden;
+  background-color: var(--BLACK-TONE);
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.remove {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--NAV-BORDERS);
+  background-color: var(--NAV-BG);
+  color: var(--MAIN-HEAD);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.remove svg {
+  width: 14px;
+}
+
+.remove:hover {
+  transform: scale(1.05);
+}
+
+/* INFO PANEL */
+.info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0 16px 14px;
+}
+
+.info::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, var(--SEMI-DARK-BG));
+  backdrop-filter: blur(11px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--BORDER);
+}
+
+.details h1 {
+  color: var(--MAIN-HEAD);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.added {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--PARA2);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.added svg {
+  width: 13px;
+}
+
+/* FOCUS */
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: 0.27rem;
+}
+
+.focus small {
+  color: var(--PARA2);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  font-size: 10px;
+}
+
+.muscles {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.muscles span {
+  color: var(--MAIN-HEAD);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.muscles span + span {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--BORDER);
+}
+
+/* START BUTTON */
+.start {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 45px;
+  padding: 6px;
+  margin-top: 0.1rem;
+  border-radius: 29px;
+  border: 1px solid var(--BORDER);
+  background-color: var(--BOX);
+  color: var(--MAIN-HEAD);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.start:hover {
+  transform: scale(1.02);
+}
+
+.start .play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--MAIN-HEAD);
+  color: var(--BLACK-TONED-TEXT);
+}
+
+.start .play svg {
+  width: 13px;
+}
+
+.start p {
+  flex: 1;
+  text-align: left;
+}
+
+.start .arrows {
+  width: 14px;
+  margin-right: 11px;
+  opacity: 0.85;
+}
+
+footer {
+  padding: 10rem var(--PADDING);
+  background-color: var(--SEMI-DARK-BG);
+  position: relative;
+  overflow: hidden;
+}
+
+.footLogo h3 {
+  color: var(--MAIN-HEAD);
+  font-size: 1rem;
+}
+
+.footLogo h3 span {
+  font-weight: 200;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.footLogo p {
+  color: var(--PARA);
+  font-size: 13px;
+}
+
+.footLogo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footLogo .logo-section {
+  transform: scale(1.3);
+}
+
+.footIcons h3 {
+  font-size: 24px;
+  color: var(--MAIN-HEAD);
+  font-weight: 400;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+.footIcons .icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.footIcons .icons div {
+  border: 1px solid var(--BORDER);
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: scale(0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footIcons svg {
+  color: var(--MAIN-HEAD);
+  transform: scale(0.9);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.footIcons {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.icons div:hover {
+  transform: scale(0.9);
+  background-color: var(--PRIMARY2);
+}
+
+.icons div:hover svg {
+  color: var(--BLACK-TONE);
+  transform: scale(1);
+}
+
+.topFoot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 5rem;
+}
+
+.footLinks p {
+  color: var(--INACTIVE-LINKS);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footLinks p:hover {
+  opacity: 1;
+}
+
+.footLinks h5 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--PARA);
+}
+
+.footLinks {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4rem;
+  margin-left: 42rem;
+  margin-top: 2rem;
+}
+
+.footLinks div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footLinks div a {
+  text-decoration: none;
+}
+
+footer h1 {
+  position: absolute;
+  font-size: 300px;
+  left: -20px;
+  color: var(--PARA);
+  opacity: 0.1;
+  bottom: -80px;
+}

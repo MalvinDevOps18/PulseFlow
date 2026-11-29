@@ -7,6 +7,17 @@ const navMonth = document.getElementById("navMonth");
 const NavDay = document.getElementById("NavDay");
 const time = document.querySelector(".time");
 
+let routineArray = [];
+try {
+  routineArray = JSON.parse(localStorage.getItem("Rkey")) || [];
+} catch {
+  routineArray = [];
+}
+
+function saveData() {
+  localStorage.setItem("Rkey", JSON.stringify(routineArray));
+}
+
 const months = [
   "JAN",
   "FEB",
@@ -133,7 +144,7 @@ function displayOutput() {
            ${secondary ? `<div><p>${secondary}</p></div>` : ""}
           </div>
           <div class="buttons">
-            <div>
+            <div class="routine">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -195,6 +206,7 @@ function closing() {
 display.addEventListener("click", function (e) {
   const thumb = e.target.closest(".thumb");
   const start = e.target.closest(".start");
+  const routine = e.target.closest(".routine");
 
   if (thumb) {
     const smallImage = thumb.querySelector("img");
@@ -208,7 +220,36 @@ display.addEventListener("click", function (e) {
   if (start) {
     launch.classList.add("active");
   }
+
+  if (routine) {
+    addRoutine();
+  }
 });
+
+function addRoutine() {
+  let exId = params.get("id");
+
+  if (exId && !routineArray.some((r) => r.id === exId)) {
+    routineArray.push({ id: exId, date: new Date() });
+    saveData();
+  }
+
+  display.querySelector(".routine").classList.add("active");
+  display.querySelector(".routine p").textContent = "Added workout";
+  launchBox.querySelector(".routing h3").textContent = "Added";
+  launchBox.querySelector(".routing").classList.add("active");
+}
+
+function checkSaved() {
+  let exId = params.get("id");
+
+  if (routineArray.some((r) => r.id === exId)) {
+    display.querySelector(".routine").classList.add("active");
+    launchBox.querySelector(".routing").classList.add("active");
+    display.querySelector(".routine p").textContent = "Added workout";
+    launchBox.querySelector(".routing h3").textContent = "Added";
+  }
+}
 
 launchBox.addEventListener("click", function (e) {
   let cancel = e.target.closest(".cancel");
@@ -217,10 +258,16 @@ launchBox.addEventListener("click", function (e) {
   const timeText = launchBox.querySelector(".launch-time h2");
   const kcalText = launchBox.querySelector(".launch-kcals h4");
   const Starting = e.target.closest(".Starting");
+  const routing = e.target.closest(".routing");
   if (Starting) {
     sending();
     closing();
   }
+
+  if (routing) {
+    addRoutine();
+  }
+
   if (cancel) {
     launch.classList.remove("active");
   }
@@ -335,7 +382,7 @@ function launching() {
         </div>
 
         <div class="launch-buttons">
-          <div>
+          <div class= "routing">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -377,6 +424,7 @@ async function loadExercises() {
   Exercise = await Response.json();
   displayOutput();
   launching();
+  checkSaved();
 }
 
 loadExercises();

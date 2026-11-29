@@ -624,7 +624,11 @@ main {
 
 .buttons div:first-child:hover {
   border-color: var(--PRIMARY-COLOR);
-  color: var(--MAIN-HEAD);
+  color: var(--PRIMARY-COLOR);
+}
+
+.routine.active {
+  border-color: var(--PRIMARY-COLOR);
   color: var(--PRIMARY-COLOR);
 }
 
@@ -1073,6 +1077,11 @@ footer h1 {
 
 .launch-buttons div:last-child:hover::after {
   transform: translate(-50%, -50%) scale(1);
+}
+
+.routing.active {
+  border-color: var(--PRIMARY-COLOR);
+  color: var(--PRIMARY-COLOR);
 }
 
 /* =========================================================
