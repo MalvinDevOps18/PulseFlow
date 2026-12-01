@@ -816,11 +816,98 @@ footer h1 {
    so each block only overrides what actually changes.
 
    Breakpoints: 1200px · 992px · 768px · 480px
-   (same as media.css)
+   (same as media.css; the nav and footer rules are copied
+   from media.css so they behave the same on every page)
 
-   The nav and footer rules are copied from media.css so they
-   behave the same on every page.
+   CARD SIZE
+   The grid uses auto-fill with a minimum card width
+   (--card-min), so the number of columns adapts by itself.
+   To make the cards bigger or smaller, change --card-min in
+   the blocks below (smaller number = smaller cards, more
+   columns).
    ========================================================= */
+
+/* ---------------------------------------------------------
+   ≥ 481px  (everything except phones) – compact cards
+   Phones keep the original card sizing from routine.css.
+   --------------------------------------------------------- */
+@media (min-width: 481px) {
+  :root {
+    --card-min: 205px;
+  }
+
+  .display {
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+    gap: 1.25rem;
+  }
+
+  .workout {
+    border-radius: 24px;
+  }
+
+  .remove {
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+  }
+  .remove svg {
+    width: 12px;
+  }
+
+  .info {
+    gap: 0.45rem;
+    padding: 0 12px 12px;
+  }
+  .details {
+    gap: 0.25rem;
+    padding-bottom: 0.35rem;
+  }
+  .details h1 {
+    font-size: 15px;
+  }
+  .added {
+    font-size: 10px;
+    gap: 0.35rem;
+  }
+  .added svg {
+    width: 11px;
+  }
+
+  .focus {
+    gap: 0.2rem;
+  }
+  .focus small {
+    font-size: 9px;
+  }
+  .muscles {
+    gap: 0.6rem;
+  }
+  .muscles span {
+    font-size: 12px;
+  }
+  .muscles span + span {
+    padding-left: 0.6rem;
+  }
+
+  .start {
+    height: 38px;
+    gap: 0.6rem;
+    padding: 5px;
+    font-size: 11px;
+  }
+  .start .play {
+    width: 26px;
+    height: 26px;
+  }
+  .start .play svg {
+    width: 11px;
+  }
+  .start .arrows {
+    width: 12px;
+    margin-right: 8px;
+  }
+}
 
 /* ---------------------------------------------------------
    ≤ 1200px  (small laptops)
@@ -830,6 +917,7 @@ footer h1 {
     --PADDING: 2.5rem;
     --SECTION-PADD: 3rem;
     --SECTION-HEAD: 48px;
+    --card-min: 200px;
   }
 
   /* Nav */
@@ -845,11 +933,6 @@ footer h1 {
   main .header h1 span::before {
     height: 0.75em;
     bottom: -0.15em;
-  }
-
-  /* Cards: 4 columns -> 3 */
-  .display {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   /* Footer */
@@ -876,6 +959,7 @@ footer h1 {
     --PADDING: 2rem;
     --SECTION-PADD: 2.5rem;
     --SECTION-HEAD: 42px;
+    --card-min: 195px;
   }
 
   /* Nav */
@@ -915,6 +999,7 @@ footer h1 {
     --PADDING: 1.25rem;
     --SECTION-PADD: 1.5rem;
     --SECTION-HEAD: 34px;
+    --card-min: 185px;
   }
 
   /* Nav */
@@ -965,10 +1050,9 @@ footer h1 {
     min-width: 0;
   }
 
-  /* Cards: 3 columns -> 2 */
+  /* Cards */
   .display {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    gap: 1rem;
     margin-top: 1.5rem;
   }
 
@@ -1041,13 +1125,13 @@ footer h1 {
     font-size: 13px;
   }
 
-  /* Cards: single column, capped so they don't stretch too wide */
+  /* Cards: one column, capped at 300px (was 360px) and centered */
   .display {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   .workout {
-    max-width: 360px;
+    max-width: 300px;
     margin: 0 auto;
   }
   /* bigger tap target for the remove button */
