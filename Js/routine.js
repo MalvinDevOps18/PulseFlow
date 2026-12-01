@@ -29,6 +29,10 @@ const IMG_BASE =
   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 
 const display = document.querySelector(".display");
+const search = document.querySelector("#search");
+let searchText = "";
+const buttons = document.querySelector(".buttons");
+let button = "All";
 
 function sorting() {
   return routineArray.map((r) => ({
@@ -37,8 +41,51 @@ function sorting() {
   }));
 }
 
-function distribute() {
-  let item = sorting().map((m) => {
+search.addEventListener("input", function () {
+  searchText = search.value.toLowerCase();
+
+  filtering();
+});
+
+function distributeButton() {
+  let catArray = [...new Set(sorting().map((m) => m.level))];
+  let itemLevel = catArray.map((m) => {
+    return `<div value="${m}"><p>${m}</p></div>`;
+  });
+  itemLevel = itemLevel.join("");
+  buttons.innerHTML += itemLevel;
+}
+
+buttons.addEventListener("click", function (e) {
+  let row = e.target.closest("div");
+  if (!row) {
+    return;
+  }
+
+  buttons
+    .querySelectorAll("[value]")
+    .forEach((d) => d.classList.remove("active"));
+  row.classList.add("active");
+
+  let valueRemain = row.getAttribute("value");
+  console.log(valueRemain);
+
+  button = valueRemain;
+  filtering();
+});
+
+function filtering() {
+  let visible = sorting().filter((f) => {
+    let searching = f.name.toLowerCase().includes(searchText);
+    let catting = button === "All" || f.level === button;
+    return searching && catting;
+  });
+
+  distribute(visible);
+}
+
+function distribute(index) {
+  let item = index.map((m) => {
     let second = m.secondaryMuscles?.[0];
     return `   <section class="workout" data-id="${m.id}">
           <img
@@ -131,17 +178,21 @@ function distribute() {
 }
 
 display.addEventListener("click", function (e) {
-  let work = e.target.closest(".workout");
-  if (!work) {
-    return;
-  }
-  let sendId = work.dataset.id;
-  let start = work.querySelector(".start");
+  const start = e.target.closest(".start");
+  const remove = e.target.closest(".remove");
+
+  if (!start && !remove) return;
+
+  const id = e.target.closest(".workout").dataset.id;
 
   if (start) {
-    openPage(sendId);
-  } else {
-    return;
+    window.location.href = `workout_spec.html?id=${id}`;
+  }
+
+  if (remove) {
+    routineArray = routineArray.filter((r) => r.id !== id);
+    saveData();
+    distribute();
   }
 });
 
@@ -153,7 +204,8 @@ async function loadExercises() {
   let response = await fetch("/Data/Exercise.json");
   Exercise = await response.json();
   console.log(sorting());
-  distribute();
+  distribute(sorting());
+  distributeButton();
 }
 
 loadExercises();

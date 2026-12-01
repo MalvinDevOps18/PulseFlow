@@ -325,6 +325,45 @@ nav .mode-selector,
   pointer-events: auto;
 }
 
+.backClick div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--BORDER);
+  border-radius: 50%;
+  color: var(--PARA);
+  transition: all 0.3s ease;
+}
+
+.backClick svg {
+  transform: scale(0.9);
+}
+
+.backClick {
+  position: absolute;
+  top: 1.5rem;
+  right: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.backClick:hover div {
+  transform: scale(1.1);
+  color: black;
+  background-color: var(--PRIMARY-COLOR);
+}
+
+.backClick p {
+  color: var(--PARA2);
+  font-size: 0.7rem;
+}
+
 .display {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -405,7 +444,7 @@ aside .backgroundImage {
 }
 
 main {
-  padding: 0rem var(--SECTION-PADD);
+  padding: 4rem var(--SECTION-PADD) 0rem;
   background: var(--BLACK-TONE);
   position: relative;
   display: flex;
@@ -424,10 +463,13 @@ main {
 }
 
 .header h2 {
-  font-size: 45px;
+  font-size: 32px;
+  line-height: 1.2;
   color: var(--MAIN-HEAD);
   font-weight: 400;
   text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .header .para p {
@@ -636,7 +678,7 @@ main {
     gap: 1.5rem;
   }
   .header h2 {
-    font-size: 38px;
+    font-size: 28px;
   }
   .buttons {
     gap: 2.5rem;
@@ -665,7 +707,7 @@ main {
     padding: 2rem 1.5rem;
   }
   .header h2 {
-    font-size: 34px;
+    font-size: 26px;
   }
   .buttons {
     gap: 1.75rem;
@@ -708,7 +750,7 @@ main {
     box-shadow: 0 -5px 5px hsl(0, 0%, 0%, 0.3); /* shadow now falls on top edge */
   }
   .header h2 {
-    font-size: 32px;
+    font-size: 28px;
   }
   .buttons {
     gap: 3rem;
@@ -746,7 +788,7 @@ main {
     gap: 1.75rem;
   }
   .header h2 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   /* ring + contents shrink together (the gap between them stays 10px) */
@@ -789,7 +831,7 @@ main {
     box-shadow: -5px 0 5px hsl(0, 0%, 0%, 0.3);
   }
   .header h2 {
-    font-size: 24px;
+    font-size: 22px;
   }
   .timerCircle {
     width: 160px;

@@ -7,6 +7,12 @@ const navMonth = document.getElementById("navMonth");
 const NavDay = document.getElementById("NavDay");
 const time = document.querySelector(".time");
 
+const backClick = document.querySelector(".backClick");
+
+backClick.addEventListener("click", function () {
+  window.location.href = `Workout.html`;
+});
+
 let routineArray = [];
 try {
   routineArray = JSON.parse(localStorage.getItem("Rkey")) || [];

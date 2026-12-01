@@ -123,6 +123,7 @@ nav {
   background-color: var(--PRIMARY2);
   width: 0px;
   height: 3px;
+  opacity: 0.7;
   left: 50%;
   transform: translateX(-50%);
   bottom: -6px;
@@ -139,6 +140,12 @@ nav {
 .nav-links a:hover::before,
 .nav-drop a:hover::before {
   width: 50px;
+}
+
+.nav-links a:first-child::before,
+.nav-drop a:first-child::before {
+  width: 50px;
+  opacity: 1;
 }
 
 nav h3 {

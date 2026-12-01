@@ -155,6 +155,23 @@ function distributing() {
         </div>
       </aside>
       <main>
+      <div class="backClick">
+      <p>Back to worokouts</p>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+          <path
+            d="M6 13h8.09l-3.3 3.29 1.42 1.42 5.7-5.71-5.7-5.71-1.42 1.42 3.3 3.29H6z"
+          ></path>
+        </svg>
+      </div>
+    </div>
         <div class="header">
           <h2>${ex.name}</h2>
           <div class="para">
@@ -222,6 +239,7 @@ display.addEventListener("click", function (e) {
   let resume = e.target.closest(".resume");
   let reset = e.target.closest(".reset");
   let stop = e.target.closest(".stop");
+  let backClick = e.target.closest(".backClick");
 
   if (resume) {
     if (timer) {
@@ -267,6 +285,10 @@ display.addEventListener("click", function (e) {
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
       <path d="M187.2 100.9C174.8 94.1 159.8 94.4 147.6 101.6C135.4 108.8 128 121.9 128 136L128 504C128 518.1 135.5 531.2 147.6 538.4C159.7 545.6 174.8 545.9 187.2 539.1L523.2 355.1C536 348.1 544 334.6 544 320C544 305.4 536 291.9 523.2 284.9L187.2 100.9z"/>
     </svg>`;
+  }
+
+  if (backClick) {
+    window.location.href = `Workout.html`;
   }
 });
 

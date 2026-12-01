@@ -330,6 +330,42 @@ main {
   position: relative;
 }
 
+.backClick div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--BORDER);
+  border-radius: 50%;
+  color: var(--PARA);
+  transition: all 0.3s ease;
+}
+
+.backClick svg {
+  transform: scale(0.9);
+}
+
+.backClick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  cursor: pointer;
+}
+
+.backClick:hover div {
+  transform: scale(1.1);
+  color: black;
+  background-color: var(--PRIMARY-COLOR);
+}
+
+.backClick p {
+  color: var(--PARA2);
+  font-size: 0.7rem;
+}
+
 .display {
   display: grid;
   grid-template-columns: 1.5fr 1.3fr;

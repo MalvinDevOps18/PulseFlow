@@ -21,6 +21,17 @@ let searchText = "";
 let seletCat = "All muscle groups";
 let currentSelect;
 
+let routineArray = [];
+try {
+  routineArray = JSON.parse(localStorage.getItem("Rkey")) || [];
+} catch {
+  routineArray = [];
+}
+
+function saveData() {
+  localStorage.setItem("Rkey", JSON.stringify(routineArray));
+}
+
 modeSelector.addEventListener("click", function () {
   document.documentElement.classList.toggle("day-mode");
   modeSelector.classList.toggle("active");
@@ -154,20 +165,14 @@ function displayWorkouts(list) {
           <div class="time-sections">
             <div class="time-top">
               <div><p>${a.mechanic === "compound" ? "Gym" : "Home"}</p></div>
-              <div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                  <path
-                    d="M11.29 20.66c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.3-2.28-5.85-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41zM5.21 6.16C6 5.38 7 4.99 8.01 4.99s2.01.39 2.79 1.17l.5.5c.39.39 1.02.39 1.41 0l.5-.5c1.56-1.56 4.02-1.56 5.59 0 1.56 1.57 1.56 4.02 0 5.58l-6.79 6.79-6.79-6.79a3.91 3.91 0 0 1 0-5.58Z"
-                  ></path>
-                </svg>
-              </div>
+              <div class="added">
+  <svg class="outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M11.29 20.66c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.3-2.28-5.85-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41zM5.21 6.16C6 5.38 7 4.99 8.01 4.99s2.01.39 2.79 1.17l.5.5c.39.39 1.02.39 1.41 0l.5-.5c1.56-1.56 4.02-1.56 5.59 0 1.56 1.57 1.56 4.02 0 5.58l-6.79 6.79-6.79-6.79a3.91 3.91 0 0 1 0-5.58Z"></path>
+  </svg>
+  <svg class="filled" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M11.29 20.69c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.29-2.29-5.84-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41z"></path>
+  </svg>
+</div>
             </div>
             <div class="time-down">
               <div class="first-row">
@@ -222,16 +227,37 @@ function displayWorkouts(list) {
 
   itemRandom = itemRandom.join("");
   thirdContainer.innerHTML = itemRandom;
+  routineAdded();
 }
 
 thirdContainer.addEventListener("click", function (e) {
-  let timeCards = e.target.closest(".timeCards");
-  if (!timeCards) {
-    return;
-  }
+  let start = e.target.closest(".start");
+  if (!start) return;
+
+  let timeCards = start.closest(".timeCards");
   currentSelect = Exercise.find((f) => f.id === timeCards.dataset.id);
   openPage();
 });
+
+function routineAdded() {
+  let filterId = [];
+  document.querySelectorAll(".thirdContainer .timeCards").forEach((e) => {
+    filterId.push(e.dataset.id);
+  });
+
+  filterId = filterId.filter((f) => {
+    return routineArray.some((item) => item.id === f);
+  });
+
+  document.querySelectorAll(".thirdContainer .timeCards").forEach((e) => {
+    if (filterId.includes(e.dataset.id)) {
+      e.querySelector(".added").classList.toggle("saved");
+      return;
+    }
+  });
+
+  console.log(filterId);
+}
 
 function openPage() {
   window.location.href = `workout_spec.html?id=${currentSelect.id}`;
@@ -303,8 +329,8 @@ function interval() {
   thirdContainer.innerHTML = "";
 
   setTimeout(async function () {
-    await loadExercises(); // wait until the new cards are rendered
-    loading.classList.add("active"); // then hide the banner
+    await loadExercises();
+    loading.classList.add("active");
   }, 2000);
 }
 

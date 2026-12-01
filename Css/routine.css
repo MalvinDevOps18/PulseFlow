@@ -121,6 +121,7 @@ nav {
   content: "";
   position: absolute;
   background-color: var(--PRIMARY2);
+  opacity: 0.7;
   width: 0px;
   height: 3px;
   left: 50%;
@@ -139,6 +140,12 @@ nav {
 .nav-links a:hover::before,
 .nav-drop a:hover::before {
   width: 50px;
+}
+
+.nav-links a:last-child::before,
+.nav-drop a:last-child::before {
+  width: 80px;
+  opacity: 1;
 }
 
 nav h3 {
@@ -392,6 +399,12 @@ main .buttons div {
   border-radius: 5px;
   color: var(--PARA2);
   font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buttons div:hover {
+  transform: scale(1.05);
 }
 
 .buttons .active {
@@ -789,4 +802,281 @@ footer h1 {
   color: var(--PARA);
   opacity: 0.1;
   bottom: -80px;
+}
+
+/* =========================================================
+   PulseFlow – My Routine page responsive styles (media queries only)
+
+   Link this file AFTER routine.css:
+   <link rel="stylesheet" href="/Css/routine.css" />
+   <link rel="stylesheet" href="/Css/routine_media.css" />
+
+   Desktop-first. Blocks run from large to small and are
+   cumulative: a small screen also gets every larger block,
+   so each block only overrides what actually changes.
+
+   Breakpoints: 1200px · 992px · 768px · 480px
+   (same as media.css)
+
+   The nav and footer rules are copied from media.css so they
+   behave the same on every page.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   ≤ 1200px  (small laptops)
+   --------------------------------------------------------- */
+@media (max-width: 1200px) {
+  :root {
+    --PADDING: 2.5rem;
+    --SECTION-PADD: 3rem;
+    --SECTION-HEAD: 48px;
+  }
+
+  /* Nav */
+  nav .nav-links {
+    gap: 1.6rem;
+  }
+
+  /* Page heading */
+  main .header h1 {
+    font-size: 56px;
+  }
+  /* highlight behind "routine" now scales with the heading size */
+  main .header h1 span::before {
+    height: 0.75em;
+    bottom: -0.15em;
+  }
+
+  /* Cards: 4 columns -> 3 */
+  .display {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Footer */
+  footer {
+    padding: 5rem var(--PADDING) 9rem;
+  }
+  footer h1 {
+    font-size: 18vw;
+    bottom: -0.27em;
+  }
+  .topFoot {
+    margin: 0 1rem;
+  }
+  .footLinks {
+    margin-left: 24rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 992px  (tablets, landscape)
+   --------------------------------------------------------- */
+@media (max-width: 992px) {
+  :root {
+    --PADDING: 2rem;
+    --SECTION-PADD: 2.5rem;
+    --SECTION-HEAD: 42px;
+  }
+
+  /* Nav */
+  nav .nav-links {
+    gap: 1.2rem;
+  }
+
+  /* Page heading */
+  main .header h1 {
+    font-size: 48px;
+    padding-bottom: 1.5rem;
+  }
+  main .header {
+    padding-bottom: 3rem;
+  }
+
+  /* Level buttons get tighter so more of them fit on one row */
+  main .buttons {
+    gap: 1rem;
+  }
+  main .buttons div {
+    padding: 0.5rem 1.6rem;
+  }
+
+  /* Footer */
+  .footLinks {
+    margin-left: 0;
+    margin-top: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 768px  (tablets, portrait)
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --PADDING: 1.25rem;
+    --SECTION-PADD: 1.5rem;
+    --SECTION-HEAD: 34px;
+  }
+
+  /* Nav */
+  nav {
+    margin: 0.75rem var(--PADDING);
+  }
+  nav .nav-links {
+    gap: 1rem;
+  }
+  .date-time .data {
+    display: none;
+  }
+
+  main {
+    padding: 6rem var(--SECTION-PADD) 4rem;
+  }
+
+  /* Page heading */
+  main .header h1 {
+    font-size: 40px;
+  }
+  main .header {
+    padding-bottom: 2.5rem;
+  }
+
+  /* Level buttons on top, search underneath, both full width */
+  .searchArea {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.75rem;
+    padding-bottom: 1.5rem; /* room for the search underline */
+  }
+  main .buttons {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  main .buttons div {
+    padding: 0.45rem 1.4rem;
+  }
+  .search {
+    width: 100%;
+  }
+  .search::before {
+    width: 100%; /* 110% would poke out past the page padding */
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Cards: 3 columns -> 2 */
+  .display {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem var(--PADDING) 7rem;
+  }
+  .topFoot {
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+  }
+  .footLinks {
+    margin: 2.5rem 0 0;
+    gap: 3rem;
+  }
+  .footLogo .logo-section {
+    transform-origin: left center;
+  }
+}
+
+/* ---------------------------------------------------------
+   ≤ 480px  (phones)
+   --------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --PADDING: 1.2rem;
+    --SECTION-PADD: 1.4rem;
+    --SECTION-HEAD: 28px;
+  }
+
+  /* Not enough room for the links or the date/time next to the logo.
+     The menu button takes over (needs the menu JS on this page). */
+  nav {
+    padding-left: 1rem;
+  }
+  .nav-links,
+  .data {
+    display: none;
+  }
+  .menu-drop {
+    display: flex;
+  }
+
+  main {
+    padding: 5.5rem var(--SECTION-PADD) 3rem;
+  }
+
+  /* Page heading */
+  main .header small {
+    font-size: 12px;
+  }
+  main .header h1 {
+    font-size: 32px;
+    padding-bottom: 1.25rem;
+  }
+  main .header p {
+    font-size: 13px;
+  }
+  main .header {
+    padding-bottom: 2rem;
+  }
+
+  /* Level buttons */
+  main .buttons {
+    gap: 0.6rem;
+  }
+  main .buttons div {
+    padding: 0.45rem 1.1rem;
+    font-size: 13px;
+  }
+
+  /* Cards: single column, capped so they don't stretch too wide */
+  .display {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .workout {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  /* bigger tap target for the remove button */
+  .remove {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem var(--PADDING) 4rem;
+  }
+  .footLinks {
+    gap: 2rem;
+  }
+  footer h1 {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4.5rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Accessibility – respect "reduce motion" system setting
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .remove,
+  .start,
+  .buttons div {
+    transition: none;
+  }
 }
