@@ -1,3 +1,4 @@
+import "/Js/theme.js";
 const navDrop = document.querySelector(".nav-drop");
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");
@@ -16,15 +17,8 @@ const navMonth = document.getElementById("navMonth");
 const NavDay = document.getElementById("NavDay");
 const time = document.querySelector(".time");
 
-const modeSelector = document.querySelector(".mode-selector");
-
 let count = 0;
 let timer = null;
-
-modeSelector.addEventListener("click", function () {
-  document.documentElement.classList.toggle("day-mode");
-  modeSelector.classList.toggle("active");
-});
 
 const reviews = document.querySelector(".reviews");
 const testimonials = [
@@ -280,6 +274,64 @@ const testimonials = [
               ></path>
             </svg>`,
   },
+  {
+    id: 5,
+    testimonial:
+      "I've had a really good experience using this platform. It's easy to navigate and works smoothly. I'm genuinely impressed with what my brother has built!",
+    name: "Freddie Nathan",
+    work: "University student",
+    placeOfWorkout: "Home",
+    image: "/Images/Arched Mirror Selfie Flex.png",
+    stars: `
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z"
+              ></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z"
+              ></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z"
+              ></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+              <path
+                d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z"
+              ></path>
+            </svg>`,
+  },
 ];
 
 const months = [
@@ -353,7 +405,7 @@ function reviewChange() {
                 ></path>
               </svg>
             </div>
-            <p>${String(t.id).padStart(2, "0")}/04</p>
+            <p>${String(t.id).padStart(2, "0")}/05</p>
           </div>
         </div>`;
 }
@@ -724,11 +776,32 @@ function movingRow(id) {
 async function loadExercises() {
   const response = await fetch("/Data/Exercise.json");
   Exercise = await response.json();
-  console.log(Exercise);
   categoriesSelect(Exercise);
   movingRow("strength");
-  console.log(randomId());
   mapping();
 }
 
 loadExercises();
+
+const rollTrack = document.querySelector(".roll-track");
+
+if (rollTrack) {
+  const ROLL_EVERY = 3500; // ms between scrolls (the scroll itself takes 0.8s)
+  const distinctWords = rollTrack.children.length - 1;
+  let rollStep = 0;
+
+  setInterval(() => {
+    // after the last scroll, jump back to the start; the copy of
+    // "anywhere." makes this invisible
+    if (rollStep === distinctWords) {
+      rollTrack.classList.add("no-anim");
+      rollTrack.style.transform = "translateY(0)";
+      void rollTrack.offsetHeight; // lets the browser apply the jump first
+      rollTrack.classList.remove("no-anim");
+      rollStep = 0;
+    }
+
+    rollStep++;
+    rollTrack.style.transform = `translateY(-${(rollStep * 100) / rollTrack.children.length}%)`;
+  }, ROLL_EVERY);
+}

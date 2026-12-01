@@ -1,3 +1,4 @@
+import "/Js/theme.js";
 const display = document.querySelector(".display");
 const options = document.querySelector(".options");
 const thirdContainer = document.querySelector(".thirdContainer");
@@ -6,7 +7,7 @@ const selectLabel = document.querySelector(".select > div:first-child p");
 const navMonth = document.getElementById("navMonth");
 const NavDay = document.getElementById("NavDay");
 const time = document.querySelector(".time");
-const modeSelector = document.querySelector(".mode-selector");
+
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");
 const navDrop = document.querySelector(".nav-drop");
@@ -31,11 +32,6 @@ try {
 function saveData() {
   localStorage.setItem("Rkey", JSON.stringify(routineArray));
 }
-
-modeSelector.addEventListener("click", function () {
-  document.documentElement.classList.toggle("day-mode");
-  modeSelector.classList.toggle("active");
-});
 
 const months = [
   "JAN",
@@ -155,6 +151,10 @@ function randomWorkouts() {
 }
 
 function displayWorkouts(list) {
+  if (list.length === 0) {
+    showEmpty();
+    return;
+  }
   let itemRandom = list.map((a) => {
     return `<div class="timeCards" data-id="${a.id}">
           <img
@@ -229,6 +229,38 @@ function displayWorkouts(list) {
   thirdContainer.innerHTML = itemRandom;
   routineAdded();
 }
+
+function showEmpty() {
+  const term = searchBar.value.trim();
+
+  thirdContainer.innerHTML = `
+    <div class="empty">
+      <div class="empty-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5" />
+        </svg>
+      </div>
+      <h3>No workouts found</h3>
+      <p></p>
+      <button class="empty-btn empty-clear">Clear search</button>
+    </div>`;
+
+  // textContent keeps whatever the person typed from being read as HTML
+  thirdContainer.querySelector(".empty p").textContent = term
+    ? `We couldn't find "${term}". Try a different name or muscle group.`
+    : "Nothing matches this muscle group. Try a different one.";
+}
+
+thirdContainer.addEventListener("click", function (e) {
+  if (!e.target.closest(".empty-clear")) return;
+
+  searchBar.value = "";
+  searchText = "";
+  seletCat = "All muscle groups";
+  selectLabel.textContent = "All muscle groups";
+  sortingWorkouts();
+});
 
 thirdContainer.addEventListener("click", function (e) {
   let start = e.target.closest(".start");
@@ -314,7 +346,6 @@ document.addEventListener("click", function (e) {
 async function loadExercises() {
   const response = await fetch("/Data/Exercise.json");
   Exercise = await response.json();
-  console.log(Exercise);
   category(Exercise);
   displayWorkouts(randomWorkouts());
   location(Exercise);

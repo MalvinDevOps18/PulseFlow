@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "day")
+          document.documentElement.classList.add("day-mode");
+      } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,6 +18,7 @@
     />
     <link rel="stylesheet" href="/Css/workout.css" />
     <link rel="stylesheet" href="/Css/workout_media.css" />
+    <link rel="stylesheet" href="/Css/empty.css" />
   </head>
   <body>
     <nav>
@@ -228,7 +235,7 @@
                 ></path>
               </svg>
             </div>
-            <a href="https://github.com/phantomatrix17-cyber">
+            <a href="https://github.com/MalvinDevOps18">
               <div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

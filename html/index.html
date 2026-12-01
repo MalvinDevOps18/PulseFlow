@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "day")
+          document.documentElement.classList.add("day-mode");
+      } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -167,7 +173,14 @@
       <section>
         <div class="headers">
           <h1>Train smatter,</h1>
-          <h1>anywhere.</h1>
+          <h1 class="roll" aria-label="anywhere.">
+            <span class="roll-sizer">anywhere.</span>
+            <span class="roll-track" aria-hidden="true">
+              <span>anywhere.</span>
+              <span>anytime.</span>
+              <span>anywhere.</span>
+            </span>
+          </h1>
         </div>
 
         <div class="head-para">
@@ -1245,7 +1258,7 @@
                 ></path>
               </svg>
             </div>
-            <a href="https://github.com/phantomatrix17-cyber">
+            <a href="https://github.com/MalvinDevOps18">
               <div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

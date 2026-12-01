@@ -1,3 +1,4 @@
+import "/Js/theme.js";
 let routineArray = [];
 try {
   routineArray = JSON.parse(localStorage.getItem("Rkey")) || [];
@@ -8,6 +9,56 @@ try {
 function saveData() {
   localStorage.setItem("Rkey", JSON.stringify(routineArray));
 }
+
+const menuDrop = document.querySelector(".menu-drop");
+const dropBack = document.querySelector(".dropBack");
+const navDrop = document.querySelector(".nav-drop");
+
+const navMonth = document.getElementById("navMonth");
+const NavDay = document.getElementById("NavDay");
+const time = document.querySelector(".time");
+
+const monthes = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
+function closeMenu() {
+  navDrop.classList.remove("active");
+  dropBack.classList.remove("active");
+}
+
+menuDrop.addEventListener("click", function () {
+  navDrop.classList.toggle("active");
+  dropBack.classList.toggle("active");
+});
+
+dropBack.addEventListener("click", closeMenu);
+
+window.addEventListener("resize", function () {
+  if (getComputedStyle(menuDrop).display === "none") {
+    closeMenu();
+  }
+});
+
+function timeSetting() {
+  let actualDate = new Date();
+  navMonth.textContent =
+    monthes[actualDate.getMonth()] + " " + actualDate.getDate();
+  time.textContent = actualDate.getHours() + ":" + actualDate.getMinutes();
+}
+
+timeSetting();
 
 const months = [
   "Jan",
@@ -84,7 +135,11 @@ function filtering() {
   distribute(visible);
 }
 
-function distribute(index) {
+function distribute(index = sorting()) {
+  if (index.length === 0) {
+    showEmpty();
+    return;
+  }
   let item = index.map((m) => {
     let second = m.secondaryMuscles?.[0];
     return `   <section class="workout" data-id="${m.id}">
@@ -196,15 +251,56 @@ display.addEventListener("click", function (e) {
   }
 });
 
-function openPage(index) {
-  window.location.href = `workout_spec.html?id=${index}`;
+function showEmpty() {
+  const term = search.value.trim();
+  const routineIsEmpty = routineArray.length === 0;
+
+  display.innerHTML = `
+    <div class="empty">
+      <div class="empty-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5" />
+        </svg>
+      </div>
+      <h3></h3>
+      <p></p>
+      ${
+        routineIsEmpty
+          ? `<a class="empty-btn" href="Workout.html">Browse workouts</a>`
+          : `<button class="empty-btn empty-clear">Clear filters</button>`
+      }
+    </div>`;
+
+  display.querySelector(".empty h3").textContent = routineIsEmpty
+    ? "Your routine is empty"
+    : "No workouts found";
+
+  display.querySelector(".empty p").textContent = routineIsEmpty
+    ? "Add workouts from the Workouts page and they'll show up here."
+    : term
+      ? `Nothing in your routine matches "${term}".`
+      : "Nothing in your routine matches this level.";
 }
+
+display.addEventListener("click", function (e) {
+  if (!e.target.closest(".empty-clear")) return;
+
+  search.value = "";
+  searchText = "";
+  button = "All";
+  buttons
+    .querySelectorAll("[value]")
+    .forEach((d) =>
+      d.classList.toggle("active", d.getAttribute("value") === "All"),
+    );
+  filtering();
+});
 
 async function loadExercises() {
   let response = await fetch("/Data/Exercise.json");
   Exercise = await response.json();
-  console.log(sorting());
-  distribute(sorting());
+  distribute();
   distributeButton();
 }
 

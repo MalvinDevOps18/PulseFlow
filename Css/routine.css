@@ -52,6 +52,7 @@ a[href="Workout.html"] {
   --PADDING: 4rem;
   --SECTION-PADD: 6rem;
   --SECTION-HEAD: 54px;
+  --INFO-FADE: rgba(0, 0, 0, 0);
 }
 
 /* DAY MODE */
@@ -79,6 +80,7 @@ a[href="Workout.html"] {
 
   --BOX: rgba(255, 255, 255, 0.8);
   --TOGGLE-BG: #f0f0ed;
+  --INFO-FADE: rgba(245, 245, 240, 0);
 }
 
 nav {
@@ -373,7 +375,7 @@ main .header h1 {
 }
 
 main .header p {
-  color: var(--PARA2);
+  color: var(--PARA);
   font-size: 14px;
 }
 
@@ -397,7 +399,7 @@ main .buttons div {
   width: fit-content;
   padding: 0.5rem 2.3rem;
   border-radius: 5px;
-  color: var(--PARA2);
+  color: var(--PARA);
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -425,7 +427,7 @@ main .buttons div {
   justify-content: flex-start;
   gap: 1rem;
   font-size: 14px;
-  color: var(--PARA2);
+  color: var(--MAIN-HEAD);
   position: relative;
 }
 
@@ -445,7 +447,7 @@ main .buttons div {
   background-color: transparent;
   outline: none;
   border: none;
-  color: var(--PARA2);
+  color: var(--MAIN-HEAD);
 }
 
 /* DISPLAY */
@@ -495,6 +497,13 @@ main .buttons div {
   border-radius: 32px;
   overflow: hidden;
   background-color: var(--BLACK-TONE);
+  box-shadow: 2px 3px 5px hsl(0, 0%, 0%, 0.2);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.workout:hover {
+  transform: translateY(-10px);
 }
 
 .cover {
@@ -524,10 +533,15 @@ main .buttons div {
 
 .remove svg {
   width: 14px;
+  transition: all 0.3s ease;
 }
 
 .remove:hover {
   transform: scale(1.05);
+}
+
+.remove:hover svg {
+  transform: rotateZ(180deg);
 }
 
 /* INFO PANEL */
@@ -543,15 +557,29 @@ main .buttons div {
   padding: 0 16px 14px;
 }
 
+/* blur only, softened at the top by the mask */
 .info::before {
   content: "";
   position: absolute;
-  inset: -40px 0 0 0;
+  inset: -50px 0 0 0;
+  z-index: -2;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+}
+
+/* color tint, solid by the time the text starts */
+.info::after {
+  content: "";
+  position: absolute;
+  inset: -50px 0 0 0;
   z-index: -1;
-  background: linear-gradient(to bottom, transparent, var(--SEMI-DARK-BG));
-  backdrop-filter: blur(11px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  background: linear-gradient(
+    to bottom,
+    var(--INFO-FADE) 0%,
+    var(--SEMI-DARK-BG) 38%
+  );
 }
 
 .details {
@@ -572,7 +600,7 @@ main .buttons div {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--PARA2);
+  color: var(--PARA);
   font-size: 11px;
   text-transform: capitalize;
 }
@@ -589,7 +617,7 @@ main .buttons div {
 }
 
 .focus small {
-  color: var(--PARA2);
+  color: var(--PARA);
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 1.4px;
@@ -645,7 +673,7 @@ main .buttons div {
   height: 32px;
   border-radius: 50%;
   background-color: var(--MAIN-HEAD);
-  color: var(--BLACK-TONED-TEXT);
+  color: var(--DATE-BG);
 }
 
 .start .play svg {

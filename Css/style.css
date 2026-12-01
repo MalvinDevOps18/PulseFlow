@@ -396,6 +396,46 @@ header h1 {
   font-weight: 700;
 }
 
+.roll {
+  position: relative;
+  overflow: hidden;
+  padding: 0 0.1em;
+  margin-bottom: -0.15em; /* cancels the extra space added below, so the layout doesn't shift */
+}
+
+.roll-sizer {
+  display: block;
+  visibility: hidden;
+}
+
+.roll-sizer,
+.roll-track span {
+  display: block;
+  padding-bottom: 0.15em;
+}
+
+.roll-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.roll-track.no-anim {
+  transition: none;
+}
+
+.roll-track span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-track {
+    transition: none;
+  }
+}
+
 header h1:nth-child(2) {
   color: var(--PRIMARY-COLOR);
   font-style: italic;

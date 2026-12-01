@@ -1,0 +1,324 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --PRIMARY-COLOR: #f0fb6b;
+  --ACCENT: #f0fb6b;
+  --MAIN-HEAD: #ffffff;
+  --PARA: #c2bfbfaf;
+  --BORDER: #aaa4a463;
+  --DATE-BG: #101010;
+  --STATS-BG: rgba(23, 23, 23, 0.98);
+  --NAV-BORDERS: #3c3c3c;
+  --PADDING: 2.5rem;
+}
+
+/* DAY MODE */
+:root.day-mode {
+  --ACCENT: #5f6700;
+  --MAIN-HEAD: #171717;
+  --PARA: #686868;
+  --BORDER: rgba(0, 0, 0, 0.15);
+  --DATE-BG: #f0f0ed;
+  --STATS-BG: #ffffff;
+  --NAV-BORDERS: #deded8;
+  --TOGGLE-BG: #f0f0ed;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  background-color: var(--DATE-BG);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem var(--PADDING);
+  position: relative;
+  z-index: 2;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.logo {
+  background-color: var(--PRIMARY-COLOR);
+  height: 21px;
+  width: 8px;
+  border-radius: 2px;
+  transform: rotateZ(9deg);
+}
+
+.logo-section h3 {
+  color: var(--MAIN-HEAD);
+  font-size: 1rem;
+}
+
+.logo-section h3 span {
+  font-weight: 200;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.mode-selector {
+  background-color: var(--TOGGLE-BG, transparent);
+  border: 1px solid var(--NAV-BORDERS);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-selector:hover {
+  transform: scale(1.05);
+}
+
+.mode-selector svg {
+  color: var(--MAIN-HEAD);
+  width: 15px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.mode-selector svg:nth-child(even) {
+  display: none;
+}
+
+.mode-selector.active svg:nth-child(odd) {
+  display: none;
+}
+
+.mode-selector.active svg:nth-child(even) {
+  display: block;
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 1rem var(--PADDING) 4rem;
+}
+
+/* giant faded number behind the card */
+.code {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(11rem, 38vw, 32rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--PARA);
+  opacity: 0.08;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  background-color: var(--STATS-BG);
+  border: 1px solid var(--BORDER);
+  border-radius: 24px;
+  backdrop-filter: blur(6px);
+}
+
+/* lock icon with a soft ring, like the Start button on the timer page */
+.lock {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--PRIMARY-COLOR);
+  color: #171717;
+  margin-bottom: 0.5rem;
+}
+
+.lock::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background-color: var(--PRIMARY-COLOR);
+  opacity: 0.25;
+  z-index: -1;
+  animation: ring 2.4s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.12;
+  }
+}
+
+.lock svg {
+  width: 28px;
+  height: 28px;
+}
+
+.card small {
+  text-transform: uppercase;
+  color: var(--ACCENT);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.card h1 {
+  color: var(--MAIN-HEAD);
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* lime highlight bar behind the last word, same as the routine page title */
+.card h1 span {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.card h1 span::before {
+  content: "";
+  position: absolute;
+  background-color: var(--PRIMARY-COLOR);
+  width: 105%;
+  height: 0.75em;
+  bottom: -0.1em;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card p {
+  color: var(--PARA);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 42ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.btn {
+  padding: 0.75rem 1.6rem;
+  border: 1px solid var(--BORDER);
+  border-radius: 30px;
+  color: var(--MAIN-HEAD);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--ACCENT);
+  color: var(--ACCENT);
+}
+
+.btn.primary {
+  background-color: var(--PRIMARY-COLOR);
+  border-color: var(--PRIMARY-COLOR);
+  color: #171717;
+}
+
+.btn.primary:hover {
+  color: #171717;
+  border-color: var(--PRIMARY-COLOR);
+}
+
+/* SMALL SCREENS */
+@media (max-width: 480px) {
+  :root {
+    --PADDING: 1.2rem;
+  }
+
+  main {
+    padding-bottom: 2.5rem;
+  }
+
+  .card {
+    border-radius: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock::before {
+    animation: none;
+  }
+
+  .btn,
+  .mode-selector,
+  .mode-selector svg {
+    transition: none;
+  }
+}

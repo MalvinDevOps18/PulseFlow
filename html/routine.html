@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "day")
+          document.documentElement.classList.add("day-mode");
+      } catch {}
+    </script>
     <title>Document</title>
     <link rel="stylesheet" href="/Css/routine.css" />
+    <link rel="stylesheet" href="/Css/empty.css" />
   </head>
   <body>
     <nav>
@@ -245,7 +252,7 @@
                 ></path>
               </svg>
             </div>
-            <a href="https://github.com/phantomatrix17-cyber">
+            <a href="https://github.com/MalvinDevOps18">
               <div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

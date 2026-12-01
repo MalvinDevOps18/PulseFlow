@@ -1,0 +1,83 @@
+/* "Nothing found" popup – shared by Workout.html and routine.html */
+
+.empty {
+  /* spans the full row whether the parent is a flex row or a grid */
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+  border: 1px dashed var(--BORDER);
+  border-radius: 24px;
+  animation: emptyPop 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes emptyPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--PRIMARY-COLOR);
+  color: #171717;
+  margin-bottom: 0.25rem;
+}
+
+.empty h3 {
+  color: var(--MAIN-HEAD);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.empty p {
+  color: var(--PARA);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 40ch;
+  overflow-wrap: anywhere; /* a long search term can't push the layout wide */
+}
+
+.empty-btn {
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 30px;
+  background-color: var(--PRIMARY-COLOR);
+  color: #171717;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.empty-btn:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty {
+    animation: none;
+  }
+  .empty-btn {
+    transition: none;
+  }
+}
