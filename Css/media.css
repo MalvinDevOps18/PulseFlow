@@ -2,8 +2,8 @@
    PulseFlow – responsive styles (media queries only)
 
    Link this file AFTER style.css:
-   <link rel="stylesheet" href="/Css/style.css" />
-   <link rel="stylesheet" href="/Css/media.css" />
+   <link rel="stylesheet" href="Css/style.css" />
+   <link rel="stylesheet" href="Css/media.css" />
 
    Desktop-first. Blocks run from large to small and are
    cumulative: a small screen also gets every larger block,

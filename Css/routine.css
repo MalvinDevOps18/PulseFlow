@@ -836,8 +836,8 @@ footer h1 {
    PulseFlow – My Routine page responsive styles (media queries only)
 
    Link this file AFTER routine.css:
-   <link rel="stylesheet" href="/Css/routine.css" />
-   <link rel="stylesheet" href="/Css/routine_media.css" />
+   <link rel="stylesheet" href="Css/routine.css" />
+   <link rel="stylesheet" href="Css/routine_media.css" />
 
    Desktop-first. Blocks run from large to small and are
    cumulative: a small screen also gets every larger block,

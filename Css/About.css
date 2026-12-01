@@ -333,7 +333,7 @@ nav .mode-selector,
 /*  Header */
 header {
   padding: 12.5rem var(--PADDING);
-  background: url(/Images/pexels-cottonbro-4761352.jpg);
+  background: url(../Images/img_1.jpg);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -423,7 +423,7 @@ header h1 span {
 /* THIRDSECTION */
 .thirdSection {
   padding: 5rem var(--SECTION-PADD);
-  background: url(/Images/pexels-mart-production-8033019.jpg);
+  background: url(../Images/img_2.jpg);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

@@ -1,4 +1,4 @@
-import "/Js/theme.js";
+import "./theme.js";
 const display = document.querySelector(".display");
 const options = document.querySelector(".options");
 const thirdContainer = document.querySelector(".thirdContainer");
@@ -344,7 +344,7 @@ document.addEventListener("click", function (e) {
 });
 
 async function loadExercises() {
-  const response = await fetch("/Data/Exercise.json");
+  const response = await fetch("Data/Exercise.json");
   Exercise = await response.json();
   category(Exercise);
   displayWorkouts(randomWorkouts());

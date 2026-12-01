@@ -1,4 +1,4 @@
-import "/Js/theme.js";
+import "./theme.js";
 let routineArray = [];
 try {
   routineArray = JSON.parse(localStorage.getItem("Rkey")) || [];
@@ -298,7 +298,7 @@ display.addEventListener("click", function (e) {
 });
 
 async function loadExercises() {
-  let response = await fetch("/Data/Exercise.json");
+  let response = await fetch("Data/Exercise.json");
   Exercise = await response.json();
   distribute();
   distributeButton();

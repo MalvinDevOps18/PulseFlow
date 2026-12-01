@@ -1,4 +1,4 @@
-import "/Js/theme.js";
+import "./theme.js";
 
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");

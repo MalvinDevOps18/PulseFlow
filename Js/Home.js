@@ -1,4 +1,4 @@
-import "/Js/theme.js";
+import "./theme.js";
 const navDrop = document.querySelector(".nav-drop");
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");
@@ -29,7 +29,7 @@ const testimonials = [
     name: "Gaspard Carter",
     work: "Software Engineer",
     placeOfWorkout: "Commercial gym",
-    image: "/Images/gym time.jfif",
+    image: "Images/gym time.jfif",
     stars: `<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -86,7 +86,7 @@ const testimonials = [
     name: "Emily Thompson",
     work: "Primary School Teacher",
     placeOfWorkout: "Home",
-    image: "/Images/pexels-andres-ayrton-6550860.jpg",
+    image: "Images/pexels-andres-ayrton-6550860.jpg",
     stars: `<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -155,7 +155,7 @@ const testimonials = [
     name: "Joshua Payne",
     work: "Physiotherapist",
     placeOfWorkout: "Outdoor park",
-    image: "/Images/download (1).jfif",
+    image: "Images/download (1).jfif",
     stars: `<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -212,7 +212,7 @@ const testimonials = [
     name: "Amanda Reynolds",
     work: "Graphic Designer",
     placeOfWorkout: "Office gym",
-    image: "/Images/pexels-wendell-stoyer-2149012384-35419768.jpg",
+    image: "Images/pexels-wendell-stoyer-2149012384-35419768.jpg",
     stars: `<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -281,7 +281,7 @@ const testimonials = [
     name: "Freddie Nathan",
     work: "University student",
     placeOfWorkout: "Home",
-    image: "/Images/Arched Mirror Selfie Flex.png",
+    image: "Images/Arched Mirror Selfie Flex.png",
     stars: `
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -774,7 +774,7 @@ function movingRow(id) {
 }
 
 async function loadExercises() {
-  const response = await fetch("/Data/Exercise.json");
+  const response = await fetch("Data/Exercise.json");
   Exercise = await response.json();
   categoriesSelect(Exercise);
   movingRow("strength");

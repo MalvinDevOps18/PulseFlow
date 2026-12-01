@@ -1,4 +1,4 @@
-import "/Js/theme.js";
+import "./theme.js";
 const menuDrop = document.querySelector(".menu-drop");
 const dropBack = document.querySelector(".dropBack");
 const navDrop = document.querySelector(".nav-drop");
@@ -300,7 +300,7 @@ function launching() {
   launchBox.innerHTML = `<div class="launch-top">
           <div class="launch-logo">
             <figure>
-              <img src="/Images/dumbbell.svg" alt="icon" />
+              <img src="Images/dumbbell.svg" alt="icon" />
             </figure>
             <div>
               <small>${ex.mechanic === "compound" ? "Gym" : "Home"}</small>
@@ -421,7 +421,7 @@ function sending() {
 display.addEventListener("click", function (e) {});
 
 async function loadExercises() {
-  let Response = await fetch("/Data/Exercise.json");
+  let Response = await fetch("Data/Exercise.json");
   Exercise = await Response.json();
   displayOutput();
   launching();

@@ -336,7 +336,7 @@ nav .mode-selector,
 /*  Header */
 header {
   padding: 5rem var(--PADDING) 1rem;
-  background: url(/Images/Os\ 3\ exercícios\ mais\ inúteis\ que\ todo\ mundo\ faz\ na\ academia.jfif);
+  background: url(../Images/img_4.jfif);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -1002,7 +1002,7 @@ header h1:nth-child(2) {
   flex-direction: column;
   gap: 0.3rem;
   transform: scale(0.8);
-  background-image: url(/Images/Тренировка\ в\ зале.jfif);
+  background-image: url(../Images/img_5.jfif);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1585,7 +1585,7 @@ header h1:nth-child(2) {
 
 .FAQ {
   padding: 5rem var(--SECTION-PADD);
-  background-image: url(/Images/Gym\ pose\ and\ power\ lifting.jfif);
+  background-image: url(../Images/img_6.jfif);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

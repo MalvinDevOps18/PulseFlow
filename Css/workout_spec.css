@@ -1144,8 +1144,8 @@ footer h1 {
    PulseFlow – workout_spec responsive styles (media queries only)
 
    Link this file AFTER workout_spec.css:
-   <link rel="stylesheet" href="/Css/workout_spec.css" />
-   <link rel="stylesheet" href="/Css/workout_spec_media.css" />
+   <link rel="stylesheet" href="Css/workout_spec.css" />
+   <link rel="stylesheet" href="Css/workout_spec_media.css" />
 
    Desktop-first. Blocks run from large to small and are
    cumulative: a small screen also gets every larger block,

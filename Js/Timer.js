@@ -293,7 +293,7 @@ display.addEventListener("click", function (e) {
 });
 
 async function loadExercises() {
-  let response = await fetch("/Data/Exercise.json");
+  let response = await fetch("Data/Exercise.json");
   Exercise = await response.json();
   product();
   distributing();
